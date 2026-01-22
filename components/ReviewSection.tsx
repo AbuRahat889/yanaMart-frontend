@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { Star } from 'lucide-react';
+import React, { useState } from "react";
+import { Star } from "lucide-react";
 
 interface Review {
   id: number;
@@ -22,32 +22,32 @@ interface ReviewSectionProps {
 const mockReviews: Review[] = [
   {
     id: 1,
-    author: 'Sarah M.',
+    author: "Sarah M.",
     rating: 5,
-    title: 'Excellent product!',
+    title: "Excellent product!",
     content:
-      'Great quality and very fast delivery. Highly recommended for anyone looking for value for money.',
-    date: '2 weeks ago',
+      "Great quality and very fast delivery. Highly recommended for anyone looking for value for money.",
+    date: "2 weeks ago",
     helpful: 24,
   },
   {
     id: 2,
-    author: 'John D.',
+    author: "John D.",
     rating: 4,
-    title: 'Good but could be better',
+    title: "Good but could be better",
     content:
-      'Nice product overall. Works as described but packaging could be more secure for shipping.',
-    date: '1 month ago',
+      "Nice product overall. Works as described but packaging could be more secure for shipping.",
+    date: "1 month ago",
     helpful: 12,
   },
   {
     id: 3,
-    author: 'Emma L.',
+    author: "Emma L.",
     rating: 5,
-    title: 'Perfect purchase',
+    title: "Perfect purchase",
     content:
-      'Exceeded my expectations! The quality is premium and customer service was outstanding.',
-    date: '1 month ago',
+      "Exceeded my expectations! The quality is premium and customer service was outstanding.",
+    date: "1 month ago",
     helpful: 18,
   },
 ];
@@ -85,8 +85,8 @@ export default function ReviewSection({
                 size={20}
                 className={`${
                   i < Math.round(averageRating)
-                    ? 'fill-yellow-400 text-yellow-400'
-                    : 'text-gray-300'
+                    ? "fill-yellow-400 text-yellow-400"
+                    : "text-gray-300"
                 }`}
               />
             ))}
@@ -96,7 +96,7 @@ export default function ReviewSection({
           </p>
           <button
             onClick={() => setShowReviewForm(!showReviewForm)}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+            className="bg-[#1e8679] hover:bg-[#cc8822] text-white px-6 py-2 rounded-lg font-medium transition-colors"
           >
             Write a Review
           </button>
@@ -115,8 +115,8 @@ export default function ReviewSection({
                       size={14}
                       className={`${
                         i < item.stars
-                          ? 'fill-yellow-400 text-yellow-400'
-                          : 'text-gray-300'
+                          ? "fill-yellow-400 text-yellow-400"
+                          : "text-gray-300"
                       }`}
                     />
                   ))}
@@ -156,8 +156,8 @@ export default function ReviewSection({
                       size={28}
                       className={`cursor-pointer transition-colors ${
                         star <= selectedRating
-                          ? 'fill-yellow-400 text-yellow-400'
-                          : 'text-gray-300 hover:text-yellow-400'
+                          ? "fill-yellow-400 text-yellow-400"
+                          : "text-gray-300 hover:text-yellow-400"
                       }`}
                     />
                   </button>
@@ -205,7 +205,10 @@ export default function ReviewSection({
       {/* Reviews List */}
       <div className="space-y-6">
         {mockReviews.map((review) => (
-          <div key={review.id} className="border-t border-gray-200 pt-6 first:border-t-0">
+          <div
+            key={review.id}
+            className="border-t border-gray-200 pt-6 first:border-t-0"
+          >
             <div className="flex justify-between items-start mb-3">
               <div>
                 <h4 className="font-semibold text-gray-900">{review.author}</h4>
@@ -218,8 +221,8 @@ export default function ReviewSection({
                     size={16}
                     className={`${
                       i < review.rating
-                        ? 'fill-yellow-400 text-yellow-400'
-                        : 'text-gray-300'
+                        ? "fill-yellow-400 text-yellow-400"
+                        : "text-gray-300"
                     }`}
                   />
                 ))}

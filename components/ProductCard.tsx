@@ -132,7 +132,7 @@ export default function ProductCard({
               onAddToCart?.();
             }}
             disabled={!inStock}
-            className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center justify-center gap-2 text-sm"
+            className="w-full bg-[#dd9933] hover:bg-[#cc8822] disabled:bg-gray-400 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center justify-center gap-2 text-sm"
           >
             <ShoppingCart size={18} />
             {inStock ? "Add to Cart" : "Unavailable"}

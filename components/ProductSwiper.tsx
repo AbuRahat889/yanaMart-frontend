@@ -71,7 +71,7 @@ export default function ProductSwiper({
         >
           <div className="flex gap-4 pb-4 w-max">
             {products.map((product) => (
-              <div key={product.id} className="w-60 flex-shrink-0">
+              <div key={product.id} className="w-60 shrink-0">
                 <ProductCard
                   {...product}
                   onAddToCart={() => onAddToCart?.(product.id)}
@@ -85,7 +85,7 @@ export default function ProductSwiper({
         {/* Left Arrow */}
         <button
           onClick={() => scroll("left")}
-          className="absolute left-0 top-1/3 -translate-y-1/2 -translate-x-4 z-10 bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full transition-colors shadow-lg"
+          className="absolute left-0 top-1/3 -translate-y-1/2 -translate-x-4 z-10 bg-[#dd9933]/50 hover:bg-[#cc8822] text-white p-2 rounded-full transition-colors shadow-lg"
         >
           <ChevronLeft size={24} />
         </button>
@@ -93,7 +93,7 @@ export default function ProductSwiper({
         {/* Right Arrow */}
         <button
           onClick={() => scroll("right")}
-          className="absolute right-0 top-1/3 -translate-y-1/2 translate-x-4 z-10 bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full transition-colors shadow-lg"
+          className="absolute right-0 top-1/3 -translate-y-1/2 translate-x-4 z-10 bg-[#dd9933]/50 hover:bg-[#cc8822] text-white p-2 rounded-full transition-colors shadow-lg"
         >
           <ChevronRight size={24} />
         </button>

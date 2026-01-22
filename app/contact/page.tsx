@@ -1,22 +1,24 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import React, { useState } from "react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { Mail, Phone, MapPin, Clock } from "lucide-react";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -24,9 +26,9 @@ export default function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('[v0] Contact form submitted:', formData);
+    console.log("[v0] Contact form submitted:", formData);
     setIsSubmitted(true);
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    setFormData({ name: "", email: "", subject: "", message: "" });
 
     setTimeout(() => setIsSubmitted(false), 3000);
   };
@@ -49,7 +51,9 @@ export default function ContactPage() {
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Contact Form */}
             <div className="bg-white rounded-lg shadow-md p-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">
+                Send us a Message
+              </h2>
 
               {isSubmitted && (
                 <div className="bg-green-100 border border-green-400 text-green-800 px-4 py-4 rounded-lg mb-6">
@@ -122,7 +126,7 @@ export default function ContactPage() {
 
                 <button
                   type="submit"
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-bold transition-colors"
+                  className="w-full bg-[#dd9933] hover:bg-[#1e8679] text-white px-6 py-3 rounded-lg font-bold transition-colors"
                 >
                   Send Message
                 </button>
@@ -134,12 +138,12 @@ export default function ContactPage() {
               {/* Email */}
               <div className="bg-white rounded-lg shadow-md p-8">
                 <div className="flex items-start gap-4">
-                  <Mail size={28} className="text-blue-600 flex-shrink-0 mt-1" />
+                  <Mail size={28} className="text-blue-600 shrink-0 mt-1" />
                   <div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-2">Email</h3>
-                    <p className="text-gray-600 mb-1">
-                      support@shophub.com
-                    </p>
+                    <h3 className="text-lg font-bold text-gray-900 mb-2">
+                      Email
+                    </h3>
+                    <p className="text-gray-600 mb-1">support@shophub.com</p>
                     <p className="text-sm text-gray-500">
                       We'll respond within 24 hours
                     </p>
@@ -150,12 +154,12 @@ export default function ContactPage() {
               {/* Phone */}
               <div className="bg-white rounded-lg shadow-md p-8">
                 <div className="flex items-start gap-4">
-                  <Phone size={28} className="text-green-600 flex-shrink-0 mt-1" />
+                  <Phone size={28} className="text-green-600 shrink-0 mt-1" />
                   <div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-2">Phone</h3>
-                    <p className="text-gray-600 mb-1">
-                      +1 (555) 123-4567
-                    </p>
+                    <h3 className="text-lg font-bold text-gray-900 mb-2">
+                      Phone
+                    </h3>
+                    <p className="text-gray-600 mb-1">+1 (555) 123-4567</p>
                     <p className="text-sm text-gray-500">
                       Available 24/7 for emergencies
                     </p>
@@ -166,12 +170,16 @@ export default function ContactPage() {
               {/* Address */}
               <div className="bg-white rounded-lg shadow-md p-8">
                 <div className="flex items-start gap-4">
-                  <MapPin size={28} className="text-red-600 flex-shrink-0 mt-1" />
+                  <MapPin size={28} className="text-red-600 shrink-0 mt-1" />
                   <div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-2">Address</h3>
+                    <h3 className="text-lg font-bold text-gray-900 mb-2">
+                      Address
+                    </h3>
                     <p className="text-gray-600">
-                      123 Commerce Street<br />
-                      New York, NY 10001<br />
+                      123 Commerce Street
+                      <br />
+                      New York, NY 10001
+                      <br />
                       United States
                     </p>
                   </div>
@@ -181,12 +189,16 @@ export default function ContactPage() {
               {/* Hours */}
               <div className="bg-white rounded-lg shadow-md p-8">
                 <div className="flex items-start gap-4">
-                  <Clock size={28} className="text-purple-600 flex-shrink-0 mt-1" />
+                  <Clock size={28} className="text-purple-600 shrink-0 mt-1" />
                   <div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-2">Business Hours</h3>
+                    <h3 className="text-lg font-bold text-gray-900 mb-2">
+                      Business Hours
+                    </h3>
                     <p className="text-gray-600">
-                      Monday - Friday: 9:00 AM - 6:00 PM<br />
-                      Saturday: 10:00 AM - 4:00 PM<br />
+                      Monday - Friday: 9:00 AM - 6:00 PM
+                      <br />
+                      Saturday: 10:00 AM - 4:00 PM
+                      <br />
                       Sunday: Closed
                     </p>
                   </div>

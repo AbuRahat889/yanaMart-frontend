@@ -7,6 +7,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import logoImge from "@/assets/logo1.png";
 import {
+  FaFacebook,
+  FaInstagram,
+  FaLinkedin,
+  FaWhatsapp,
+} from "react-icons/fa";
+import { IoCall } from "react-icons/io5";
+import {
   Search,
   ShoppingCart,
   Heart,
@@ -65,9 +72,27 @@ export default function Navbar({
   return (
     <>
       {/* Delivery Banner */}
-      <div className="bg-purple-600 text-white text-center py-2 text-sm">
-        <span>We deliver to every day from </span>
-        <span className="font-bold">7:00 to 23:00</span>
+      <div className="bg-[#dd9933] text-white text-center py-2 text-sm ">
+        <div className="container mx-auto flex items-center justify-baseline w-full">
+          <div className="flex items-center gap-5 w-full">
+            <p>To order any of our products, please Whatsapp or call.</p>
+            <div className="flex items-center gap-2 border-l pl-4">
+              <FaWhatsapp />
+              <p>+123 456 7890</p>
+            </div>
+            <div className="flex items-center gap-2 border-l pl-4">
+              <IoCall />
+              <p>+098 765 4321</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <FaFacebook />
+            <IoCall />
+            <FaWhatsapp />
+            <FaLinkedin />
+            <FaInstagram />
+          </div>
+        </div>
       </div>
 
       {/* Top Info Bar */}

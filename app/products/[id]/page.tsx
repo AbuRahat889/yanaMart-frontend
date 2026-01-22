@@ -141,7 +141,7 @@ export default function ProductDetailsPage() {
                         width={900}
                         className={`w-20 h-20 object-cover rounded-lg cursor-pointer border-2 ${
                           selectedImageIndex === index
-                            ? "border-blue-600"
+                            ? "border-[#dd9933]"
                             : "border-gray-200"
                         }`}
                         onClick={() => setSelectedImageIndex(index)}
@@ -242,7 +242,7 @@ export default function ProductDetailsPage() {
               <button
                 onClick={handleAddToCart}
                 disabled={!product.inStock}
-                className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white px-6 py-4 rounded-lg font-bold text-lg flex items-center justify-center gap-2 transition-colors mb-4"
+                className="w-full bg-[#1e8679] hover:bg-[#1e8679]/90 disabled:bg-gray-400 text-white px-6 py-4 rounded-lg font-bold text-lg flex items-center justify-center gap-2 transition-colors mb-4"
               >
                 <ShoppingCart size={24} />
                 {addedToCart ? "Added to Cart!" : "Add to Cart"}
@@ -252,7 +252,7 @@ export default function ProductDetailsPage() {
               <button
                 onClick={handleBuyNow}
                 disabled={!product.inStock}
-                className="w-full bg-orange-600 hover:bg-orange-700 disabled:bg-gray-400 text-white px-6 py-4 rounded-lg font-bold text-lg transition-colors mb-6"
+                className="w-full bg-[#dd9933] hover:bg-[#cc8822] disabled:bg-gray-400 text-white px-6 py-4 rounded-lg font-bold text-lg transition-colors mb-6"
               >
                 Buy Now
               </button>

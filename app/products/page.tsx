@@ -1,19 +1,24 @@
-'use client';
+"use client";
 
-import React, { useState, useMemo } from 'react';
-import { useCart } from '@/lib/cart-context';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import ProductCard from '@/components/ProductCard';
-import { mockProducts, CATEGORIES, filterProductsByPrice, sortProducts } from '@/lib/mockData';
-import { ChevronDown } from 'lucide-react';
+import React, { useState, useMemo } from "react";
+import { useCart } from "@/lib/cart-context";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import ProductCard from "@/components/ProductCard";
+import {
+  mockProducts,
+  CATEGORIES,
+  filterProductsByPrice,
+  sortProducts,
+} from "@/lib/mockData";
+import { ChevronDown } from "lucide-react";
 
-type SortOption = 'price-low' | 'price-high' | 'rating' | 'newest' | 'discount';
+type SortOption = "price-low" | "price-high" | "rating" | "newest" | "discount";
 
 export default function ProductsPage() {
   const { addToCart, cartCount } = useCart();
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [selectedSort, setSelectedSort] = useState<SortOption>('newest');
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedSort, setSelectedSort] = useState<SortOption>("newest");
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 500]);
   const [showFilters, setShowFilters] = useState(true);
 
@@ -21,7 +26,7 @@ export default function ProductsPage() {
     let products = mockProducts;
 
     // Filter by category
-    if (selectedCategory !== 'All') {
+    if (selectedCategory !== "All") {
       products = products.filter((p) => p.category === selectedCategory);
     }
 
@@ -44,14 +49,14 @@ export default function ProductsPage() {
         name: product.name,
         price: product.price,
         quantity: 1,
-        image: product.image,
+        images: product.images,
         discount: product.discount,
       });
     }
   };
 
   const handleAddToWishlist = (productId: number) => {
-    console.log('[v0] Added product to wishlist:', productId);
+    console.log("[v0] Added product to wishlist:", productId);
   };
 
   return (
@@ -62,7 +67,7 @@ export default function ProductsPage() {
           <div className="flex flex-col md:flex-row gap-8">
             {/* Sidebar Filters */}
             <div
-              className={`${showFilters ? 'block' : 'hidden md:block'} w-full md:w-64 flex-shrink-0`}
+              className={`${showFilters ? "block" : "hidden md:block"} w-full md:w-64 shrink-0`}
             >
               <div className="bg-white rounded-lg shadow p-6">
                 <h2 className="text-xl font-bold mb-6 flex items-center justify-between">
@@ -79,15 +84,18 @@ export default function ProductsPage() {
                 <div className="mb-8">
                   <h3 className="font-semibold text-gray-900 mb-4">Category</h3>
                   <div className="space-y-2">
-                    {['All', ...CATEGORIES].map((category) => (
-                      <label key={category} className="flex items-center cursor-pointer">
+                    {["All", ...CATEGORIES].map((category) => (
+                      <label
+                        key={category}
+                        className="flex items-center cursor-pointer"
+                      >
                         <input
                           type="radio"
                           name="category"
                           value={category}
                           checked={selectedCategory === category}
                           onChange={(e) => setSelectedCategory(e.target.value)}
-                          className="w-4 h-4 text-blue-600 cursor-pointer"
+                          className="w-4 h-4 text-[#dd9933] cursor-pointer "
                         />
                         <span className="ml-3 text-gray-700">{category}</span>
                       </label>
@@ -97,7 +105,9 @@ export default function ProductsPage() {
 
                 {/* Price Filter */}
                 <div className="mb-8">
-                  <h3 className="font-semibold text-gray-900 mb-4">Price Range</h3>
+                  <h3 className="font-semibold text-gray-900 mb-4">
+                    Price Range
+                  </h3>
                   <div className="space-y-4">
                     <input
                       type="range"
@@ -126,8 +136,12 @@ export default function ProductsPage() {
                       className="w-full cursor-pointer"
                     />
                     <div className="flex justify-between items-center text-sm">
-                      <span className="text-gray-600">${priceRange[0].toFixed(0)}</span>
-                      <span className="text-gray-600">${priceRange[1].toFixed(0)}</span>
+                      <span className="text-gray-600">
+                        ${priceRange[0].toFixed(0)}
+                      </span>
+                      <span className="text-gray-600">
+                        ${priceRange[1].toFixed(0)}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -135,9 +149,9 @@ export default function ProductsPage() {
                 {/* Reset Filters */}
                 <button
                   onClick={() => {
-                    setSelectedCategory('All');
+                    setSelectedCategory("All");
                     setPriceRange([0, maxPrice]);
-                    setSelectedSort('newest');
+                    setSelectedSort("newest");
                   }}
                   className="w-full bg-gray-200 hover:bg-gray-300 text-gray-900 py-2 rounded-lg font-medium transition-colors"
                 >
@@ -151,8 +165,12 @@ export default function ProductsPage() {
               {/* Top Bar */}
               <div className="flex justify-between items-center mb-6">
                 <div>
-                  <h1 className="text-3xl font-bold text-gray-900 mb-2">All Products</h1>
-                  <p className="text-gray-600">Showing {filteredProducts.length} products</p>
+                  <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                    All Products
+                  </h1>
+                  <p className="text-gray-600">
+                    Showing {filteredProducts.length} products
+                  </p>
                 </div>
 
                 <div className="flex gap-4">
@@ -169,7 +187,9 @@ export default function ProductsPage() {
                   <div className="relative">
                     <select
                       value={selectedSort}
-                      onChange={(e) => setSelectedSort(e.target.value as SortOption)}
+                      onChange={(e) =>
+                        setSelectedSort(e.target.value as SortOption)
+                      }
                       className="appearance-none bg-white border border-gray-300 text-gray-900 px-4 py-2 rounded-lg font-medium hover:bg-gray-50 transition-colors pr-10 cursor-pointer"
                     >
                       <option value="newest">Newest</option>
@@ -200,10 +220,12 @@ export default function ProductsPage() {
                 </div>
               ) : (
                 <div className="bg-white rounded-lg shadow p-12 text-center">
-                  <p className="text-gray-600 text-lg">No products found matching your filters.</p>
+                  <p className="text-gray-600 text-lg">
+                    No products found matching your filters.
+                  </p>
                   <button
                     onClick={() => {
-                      setSelectedCategory('All');
+                      setSelectedCategory("All");
                       setPriceRange([0, maxPrice]);
                     }}
                     className="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors"

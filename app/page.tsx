@@ -8,6 +8,8 @@ import HeroSection from "@/components/HeroSection";
 import ProductCard from "@/components/ProductCard";
 import ProductSwiper from "@/components/ProductSwiper";
 import { mockProducts } from "@/lib/mockData";
+import offerImage from "@/assets/offer.jpg";
+import Image from "next/image";
 
 export default function Home() {
   const { addToCart, cartCount } = useCart();
@@ -79,8 +81,15 @@ export default function Home() {
         </div>
 
         {/* Call to Action */}
-        <div className="bg-gradient-to-r from-purple-600 to-purple-700 text-white py-12 mt-8">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full flex justify-center">
+          <Image
+            src={offerImage}
+            alt="Special Offer"
+            height={900}
+            width={900}
+            className="w-full rounded-lg shadow-lg h-96"
+          />
+          {/* <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl font-bold mb-4">Ready to discover more?</h2>
             <p className="text-lg text-purple-100 mb-8">
               Browse our complete collection of thousands of products
@@ -90,7 +99,7 @@ export default function Home() {
                 Shop All Products
               </button>
             </a>
-          </div>
+          </div> */}
         </div>
       </main>
 
