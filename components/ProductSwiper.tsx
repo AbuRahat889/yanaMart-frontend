@@ -56,8 +56,8 @@ export default function ProductSwiper({
   };
 
   return (
-    <div className="w-full py-8">
-      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-gray-900">
+    <div className="w-full">
+      <h2 className="text-xl md:text-3xl font-bold mb-6 text-gray-900">
         {title}
       </h2>
 

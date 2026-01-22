@@ -1,11 +1,12 @@
 "use client";
 
-import React from "react";
-
-import { useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
+import Image from "next/image";
+
 import logoImge from "@/assets/logo1.png";
+
 import {
   FaFacebook,
   FaInstagram,
@@ -13,6 +14,7 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 import { IoCall } from "react-icons/io5";
+
 import {
   Search,
   ShoppingCart,
@@ -22,7 +24,6 @@ import {
   ChevronDown,
   User,
 } from "lucide-react";
-import Image from "next/image";
 
 interface NavbarProps {
   cartCount?: number;
@@ -54,9 +55,9 @@ export default function Navbar({
   wishlistCount = 0,
 }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [openCategoryDropdown, setOpenCategoryDropdown] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
+  const pathname = usePathname();
 
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -69,26 +70,33 @@ export default function Navbar({
     }
   };
 
+  const isActiveMenu = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname.startsWith(href);
+  };
+
   return (
     <>
       {/* Delivery Banner */}
-      <div className="bg-[#dd9933] text-white text-center py-2 text-sm ">
-        <div className="container mx-auto flex items-center justify-baseline w-full">
-          <div className="flex items-center gap-5 w-full">
-            <p>To order any of our products, please Whatsapp or call.</p>
-            <div className="flex items-center gap-2 border-l pl-4">
-              <FaWhatsapp />
-              <p>+123 456 7890</p>
-            </div>
-            <div className="flex items-center gap-2 border-l pl-4">
-              <IoCall />
-              <p>+098 765 4321</p>
+      <div className="bg-[#dd9933] text-white text-sm py-2">
+        <div className="container mx-auto flex gap-1 flex-col md:flex-row justify-between items-center px-4">
+          <div className="flex flex-col md:flex-row items-center gap-1 md:gap-4">
+            <p className="text-xs md:text-sm">
+              To order any of our products, please Whatsapp or call.
+            </p>
+            <div className="flex ">
+              <div className="flex items-center gap-2 border-none md:border-l pl-3">
+                <FaWhatsapp />
+                <span className="text-xs md:text-sm">+123 456 7890</span>
+              </div>
+              <div className="flex items-center gap-2 border-none md:border-l pl-3">
+                <IoCall />
+                <span className="text-xs md:text-sm">+098 765 4321</span>
+              </div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex gap-3">
             <FaFacebook />
-            <IoCall />
-            <FaWhatsapp />
             <FaLinkedin />
             <FaInstagram />
           </div>
@@ -96,200 +104,162 @@ export default function Navbar({
       </div>
 
       {/* Top Info Bar */}
-      <div className="bg-gray-100 border-b border-gray-200 hidden md:block">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center text-xs py-2 text-gray-600">
-            <div className="flex gap-4">
-              <Link href="/about" className="hover:text-purple-600">
-                About Us
-              </Link>
-              <Link href="/account" className="hover:text-purple-600">
-                My Account
-              </Link>
-              <Link href="/wishlist" className="hover:text-purple-600">
-                Wishlist
-              </Link>
-            </div>
-            <div className="flex gap-4">
-              <select className="bg-transparent border-none text-gray-600 cursor-pointer">
-                <option>English</option>
-              </select>
-              <select className="bg-transparent border-none text-gray-600 cursor-pointer">
-                <option>USD</option>
-              </select>
-              <Link href="/tracking" className="hover:text-purple-600">
-                Order Tracking
-              </Link>
-            </div>
+      <div className="bg-gray-100 border-b hidden md:block">
+        <div className="max-w-7xl mx-auto px-4 py-2 flex justify-between text-xs text-gray-600">
+          <div className="flex gap-4">
+            <Link href="/about">About Us</Link>
+            <Link href="/account">My Account</Link>
+            <Link href="/wishlist">Wishlist</Link>
+          </div>
+          <div className="flex gap-4">
+            <Link href="/tracking">Order Tracking</Link>
           </div>
         </div>
       </div>
 
       {/* Main Navbar */}
-      <nav className="sticky top-0 z-50 bg-white shadow-md border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav className="sticky top-0 z-50 bg-white border-b shadow-sm">
+        <div className="max-w-7xl mx-auto px-4">
           <div className="flex justify-between items-center h-20">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 shrink-0">
-              {/* <div className="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">🛒</span>
-              </div>
-              <span className="hidden sm:inline text-2xl font-bold text-gray-900">
-                LocalHub
-              </span> */}
+            <Link href="/" className="shrink-0">
               <Image
                 src={logoImge}
                 alt="YanaMart"
-                width={120}
-                height={40}
-                className="h-20 w-48"
+                width={160}
+                height={60}
+                className="h-12 md:h-14 w-auto"
               />
             </Link>
 
-            {/* Search Bar */}
+            {/* Search */}
             <form
               onSubmit={handleSearch}
               className="hidden md:flex flex-1 max-w-md mx-6"
             >
               <div className="relative w-full">
                 <input
-                  type="text"
-                  placeholder="Search for products, categories or brands..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  placeholder="Search products..."
+                  className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-[#dd9933]"
                 />
-                <button
-                  type="submit"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-purple-600 transition-colors"
-                >
+                <button className="absolute right-3 top-1/2 -translate-y-1/2">
                   <Search size={20} />
                 </button>
               </div>
             </form>
 
-            {/* Right Side Actions */}
+            {/* Right Icons */}
             <div className="flex items-center gap-4">
-              {/* Sign In */}
-              <Link
-                href="/account"
-                className="hidden sm:flex items-center gap-1 text-gray-700 hover:text-purple-600 transition-colors"
-              >
+              <Link href="/account" className="hidden sm:flex gap-1">
                 <User size={20} />
-                <span className="text-sm">Sign in</span>
+                <span>Sign in</span>
               </Link>
 
-              {/* Wishlist Icon */}
-              <Link href="/wishlist" className="relative group">
-                <Heart
-                  size={24}
-                  className="text-gray-700 hover:text-purple-600 transition-colors cursor-pointer"
-                />
+              {/* <Link href="/wishlist" className="relative">
+                <Heart size={22} />
                 {wishlistCount > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                  <span className="badge absolute top-[-16] p-1 rounded-full bg-transparent right-0">
+                    {wishlistCount}
+                  </span>
+                )}
+              </Link> */}
+              <Link href="/wishlist" className="relative">
+                <Heart size={22} />
+                {wishlistCount > 0 && (
+                  <span className="absolute -top-2 -right-2 min-w-4.5 h-4.5 px-1 flex items-center justify-center rounded-full bg-red-500 text-white text-[10px] font-bold leading-none">
                     {wishlistCount > 99 ? "99+" : wishlistCount}
                   </span>
                 )}
               </Link>
 
-              {/* Cart Icon */}
-              <Link href="/cart" className="relative group">
-                <ShoppingCart
-                  size={24}
-                  className="text-gray-700 hover:text-purple-600 transition-colors cursor-pointer"
-                />
+              <Link href="/cart" className="relative">
+                <ShoppingCart size={22} />
                 {cartCount > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                  <span className="absolute -top-2 -right-2 min-w-4.5 h-4.5 px-1 flex items-center justify-center rounded-full bg-red-500 text-white text-[10px] font-bold leading-none">
                     {cartCount > 99 ? "99+" : cartCount}
                   </span>
                 )}
               </Link>
-
-              {/* Mobile Menu Button */}
-              <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="md:hidden text-gray-700 hover:text-purple-600 transition-colors p-2"
-              >
-                {isOpen ? <X size={24} /> : <Menu size={24} />}
+              <button className="md:hidden" onClick={() => setIsOpen(!isOpen)}>
+                {isOpen ? <X /> : <Menu />}
               </button>
             </div>
           </div>
 
-          {/* Desktop Categories Menu */}
-          <div className="hidden md:flex items-center gap-8 py-3 border-t border-gray-100">
-            {/* Category Dropdown */}
+          {/* Desktop Menu */}
+          <div className="hidden md:flex items-center gap-8 py-3 border-t">
+            {/* Categories */}
             <div className="relative group">
-              <button className="flex items-center gap-1 text-gray-700 hover:text-purple-600 font-medium text-sm transition-colors">
-                Categories
-                <ChevronDown
-                  size={16}
-                  className="group-hover:rotate-180 transition-transform"
-                />
+              <button className="flex items-center gap-1 font-medium">
+                Categories <ChevronDown size={16} />
               </button>
-              <div className="absolute left-0 mt-0 w-56 bg-white border border-gray-200 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 py-2 z-50">
-                {PRODUCT_CATEGORIES.map((category) => (
+              <div className="absolute left-0 top-full w-56 bg-white shadow-lg rounded opacity-0 invisible group-hover:visible group-hover:opacity-100 transition">
+                {PRODUCT_CATEGORIES.map((cat) => (
                   <Link
-                    key={category.id}
-                    href={category.href}
-                    className="block px-4 py-2.5 text-gray-700 hover:bg-purple-50 hover:text-purple-600 first:rounded-t-lg last:rounded-b-lg transition-colors text-sm"
+                    key={cat.id}
+                    href={cat.href}
+                    className="block px-4 py-2 hover:bg-orange-50"
                   >
-                    {category.name}
+                    {cat.name}
                   </Link>
                 ))}
               </div>
             </div>
 
-            {MAIN_CATEGORIES.map((category) => (
+            {/* MAIN MENU (ACTIVE COLOR HERE) */}
+            {MAIN_CATEGORIES.map((item) => (
               <Link
-                key={category.id}
-                href={category.href}
-                className="text-gray-700 hover:text-purple-600 font-medium text-sm transition-colors"
+                key={item.id}
+                href={item.href}
+                className={`relative font-medium transition-colors ${
+                  isActiveMenu(item.href)
+                    ? "text-[#dd9933] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:bg-[#dd9933]"
+                    : "text-gray-700 hover:text-[#dd9933]"
+                }`}
               >
-                {category.name}
+                {item.name}
               </Link>
             ))}
 
-            <div className="ml-auto text-red-500 font-semibold text-sm">
+            <span className="ml-auto text-red-500 font-semibold">
               Almost Finished SALE
-            </div>
+            </span>
           </div>
         </div>
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden pb-4 border-t border-gray-200">
-            {/* Mobile Search */}
-            <form onSubmit={handleSearch} className="mb-4 mt-4 px-4">
-              <div className="relative w-full">
-                <input
-                  type="text"
-                  placeholder="Search products..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-                />
-                <button
-                  type="submit"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-purple-600 transition-colors"
-                >
-                  <Search size={20} />
-                </button>
-              </div>
+          <div className="md:hidden border-t">
+            <form onSubmit={handleSearch} className="p-4">
+              <input
+                className="w-full px-4 py-2 border rounded"
+                placeholder="Search..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
             </form>
 
-            {/* Mobile Categories */}
-            <div className="space-y-1">
-              {CATEGORIES.map((category) => (
+            {CATEGORIES.map((item) => {
+              const isMain = MAIN_CATEGORIES.some((m) => m.href === item.href);
+              const active = isMain && isActiveMenu(item.href);
+
+              return (
                 <Link
-                  key={category.id}
-                  href={category.href}
+                  key={item.id}
+                  href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition-colors"
+                  className={`block px-4 py-3 ${
+                    active
+                      ? "bg-orange-50 text-[#dd9933] font-semibold"
+                      : "text-gray-700 hover:bg-gray-100"
+                  }`}
                 >
-                  {category.name}
+                  {item.name}
                 </Link>
-              ))}
-            </div>
+              );
+            })}
           </div>
         )}
       </nav>

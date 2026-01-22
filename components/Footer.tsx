@@ -24,7 +24,13 @@ export default function Footer() {
           {/* About Section */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <Image src={logo} alt="logo" height={400} width={400} />
+              <Image
+                src={logo}
+                alt="logo"
+                height={400}
+                width={400}
+                className="h-14 w-auto md:h-auto md:w-auto"
+              />
             </div>
             <p className="text-sm text-white mb-4">
               Your one-stop destination for quality products delivered fast and
@@ -59,97 +65,99 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div>
-            <h3 className="text-white font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link
-                  href="/products"
-                  className="text-white hover:text-white transition-colors text-sm"
-                >
-                  All Products
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="text-white hover:text-white transition-colors text-sm"
-                >
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="text-white hover:text-white transition-colors text-sm"
-                >
-                  Contact Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/faq"
-                  className="text-white hover:text-white transition-colors text-sm"
-                >
-                  FAQ
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blog"
-                  className="text-white hover:text-white transition-colors text-sm"
-                >
-                  Blog
-                </Link>
-              </li>
-            </ul>
-          </div>
+          <div className="grid grid-cols-2 gap-8 col-span-2">
+            <div>
+              <h3 className="text-white font-semibold mb-4">Quick Links</h3>
+              <ul className="space-y-2">
+                <li>
+                  <Link
+                    href="/products"
+                    className="text-white hover:text-white transition-colors text-sm"
+                  >
+                    All Products
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/about"
+                    className="text-white hover:text-white transition-colors text-sm"
+                  >
+                    About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/contact"
+                    className="text-white hover:text-white transition-colors text-sm"
+                  >
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/faq"
+                    className="text-white hover:text-white transition-colors text-sm"
+                  >
+                    FAQ
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/blog"
+                    className="text-white hover:text-white transition-colors text-sm"
+                  >
+                    Blog
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          {/* Policies */}
-          <div>
-            <h3 className="text-white font-semibold mb-4">Policies</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link
-                  href="/returns"
-                  className="text-white hover:text-white transition-colors text-sm"
-                >
-                  Refund & Returns
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy"
-                  className="text-white hover:text-white transition-colors text-sm"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms"
-                  className="text-white hover:text-white transition-colors text-sm"
-                >
-                  Terms & Conditions
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-white hover:text-white transition-colors text-sm"
-                >
-                  Shipping Policy
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-white hover:text-white transition-colors text-sm"
-                >
-                  Cookie Policy
-                </a>
-              </li>
-            </ul>
+            {/* Policies */}
+            <div>
+              <h3 className="text-white font-semibold mb-4">Policies</h3>
+              <ul className="space-y-2">
+                <li>
+                  <Link
+                    href="/returns"
+                    className="text-white hover:text-white transition-colors text-sm"
+                  >
+                    Refund & Returns
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/privacy"
+                    className="text-white hover:text-white transition-colors text-sm"
+                  >
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/terms"
+                    className="text-white hover:text-white transition-colors text-sm"
+                  >
+                    Terms & Conditions
+                  </Link>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    className="text-white hover:text-white transition-colors text-sm"
+                  >
+                    Shipping Policy
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    className="text-white hover:text-white transition-colors text-sm"
+                  >
+                    Cookie Policy
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
 
           {/* Contact Info */}

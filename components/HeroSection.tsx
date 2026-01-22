@@ -80,7 +80,7 @@ export default function HeroSection() {
   };
 
   return (
-    <div className="relative w-full h-[500px] md:h-[600px] overflow-hidden rounded-lg">
+    <div className="relative w-full h-44 md:h-150 overflow-hidden rounded-lg">
       {/* Slides */}
       <div className="relative w-full h-full">
         {HERO_SLIDES.map((slide, index) => (
@@ -92,7 +92,7 @@ export default function HeroSection() {
           >
             <div
               style={{ backgroundImage: `url(${slide.bgImage.src})` }}
-              className={`w-full h-full bg-cover bg-no-repeat bg-center object-fill flex flex-col items-center justify-center text-center text-white px-4`}
+              className={`w-full h-full bg-contain md:bg-cover bg-no-repeat bg-center object-fill flex flex-col items-center justify-center text-center text-white px-4`}
             >
               {/* <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-balance">
                 {slide.title}
@@ -107,7 +107,7 @@ export default function HeroSection() {
               </Link> */}
             </div>
           </div>
-      ))}
+        ))}
       </div>
 
       {/* Navigation Arrows */}
