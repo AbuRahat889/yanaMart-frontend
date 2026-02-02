@@ -139,9 +139,9 @@ export default function ProductCard({
                 e.preventDefault();
                 onAddToCart?.();
               }}
-              className="border-2 border-[#dd9933] rounded-full p-2 "
+              className="border-2 border-[#dd9933] rounded-full p-1 md:p-2 "
             >
-              <ShoppingCart size={22} className="text-[#dd9933]" />
+              <ShoppingCart className="text-[#dd9933] size-6" />
             </div>
           </div>
         </div>

@@ -77,17 +77,17 @@ export default function ProductDetailsPage() {
         {/* Breadcrumb */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center gap-2 text-sm text-gray-600">
-            <a href="/" className="hover:text-blue-600">
+            <a href="/" className="text-[#dd9933]">
               Home
             </a>
             <span>/</span>
-            <a href="/products" className="hover:text-blue-600">
+            <a href="/products" className="text-[#dd9933]">
               Products
             </a>
             <span>/</span>
             <a
               href={`/products?category=${product.category}`}
-              className="hover:text-blue-600"
+              className="text-[#dd9933]"
             >
               {product.category}
             </a>
@@ -100,7 +100,7 @@ export default function ProductDetailsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             {/* Product Image */}
-            <div className="bg-white rounded-lg shadow p-6 sticky top-24 h-fit">
+            <div className="bg-white rounded-lg shadow p-6 top-24 h-fit">
               <div className="relative w-full h-96 bg-gray-200 rounded-lg flex items-center justify-center mb-4 overflow-hidden group">
                 {product.images ? (
                   <Image
@@ -150,12 +150,6 @@ export default function ProductDetailsPage() {
                   </div>
                 )}
               </div>
-
-              {/* Wishlist */}
-              <button className="w-full flex items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-900 px-4 py-3 rounded-lg font-medium transition-colors">
-                <Heart size={20} />
-                Add to Wishlist
-              </button>
             </div>
 
             {/* Product Info */}
@@ -180,16 +174,18 @@ export default function ProductDetailsPage() {
               </div>
 
               {/* Product Name */}
-              <h1 className="text-3xl font-bold text-gray-900 mb-4">
+              <h1 className="text-xl md:text-3xl font-bold text-gray-900 mb-2 md:mb-4">
                 {product.name}
               </h1>
 
               {/* Description */}
-              <p className="text-gray-600 mb-6">{product.longDescription}</p>
+              <p className="text-sm md:text-base text-gray-600 mb-6">
+                {product.longDescription}
+              </p>
 
               {/* Price */}
-              <div className="flex items-baseline gap-4 mb-6">
-                <span className="text-4xl font-bold text-gray-900">
+              <div className="flex items-baseline gap-4 mb-3 md:mb-6">
+                <span className="text-3xl md:text-4xl font-bold text-gray-900">
                   ${product.price.toFixed(2)}
                 </span>
                 {product.originalPrice && (
@@ -205,7 +201,7 @@ export default function ProductDetailsPage() {
               </div>
 
               {/* Stock Status */}
-              <div className="mb-6">
+              <div className="mb-3 md:mb-6">
                 {product.inStock ? (
                   <p className="text-green-600 font-semibold">In Stock</p>
                 ) : (
@@ -214,24 +210,24 @@ export default function ProductDetailsPage() {
               </div>
 
               {/* Quantity Selector */}
-              <div className="mb-6">
+              <div className="mb-3 md:mb-6">
                 <label className="block text-sm font-medium text-gray-700 mb-3">
                   Quantity
                 </label>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2 md:gap-4">
                   <button
                     onClick={() => handleQuantityChange("decrease")}
                     disabled={quantity === 1}
-                    className="bg-gray-200 hover:bg-gray-300 disabled:bg-gray-100 disabled:text-gray-400 text-gray-900 w-10 h-10 rounded-lg font-bold transition-colors"
+                    className="bg-[#dd9933] hover:bg-[#cc8822] disabled:bg-gray-100 disabled:text-gray-400 text-white w-8 h-8 md:w-10 md:h-10 rounded-lg font-bold transition-colors"
                   >
                     −
                   </button>
-                  <span className="text-2xl font-bold text-gray-900 w-12 text-center">
+                  <span className="text-xl md:text-2xl font-bold text-gray-900 w-8 md:w-12 text-center">
                     {quantity}
                   </span>
                   <button
                     onClick={() => handleQuantityChange("increase")}
-                    className="bg-gray-200 hover:bg-gray-300 text-gray-900 w-10 h-10 rounded-lg font-bold transition-colors"
+                    className="bg-[#dd9933] hover:bg-[#cc8822] text-white w-8 h-8 md:w-10 md:h-10 rounded-lg font-bold transition-colors"
                   >
                     +
                   </button>
@@ -242,9 +238,9 @@ export default function ProductDetailsPage() {
               <button
                 onClick={handleAddToCart}
                 disabled={!product.inStock}
-                className="w-full bg-[#1e8679] hover:bg-[#1e8679]/90 disabled:bg-gray-400 text-white px-6 py-4 rounded-lg font-bold text-lg flex items-center justify-center gap-2 transition-colors mb-4"
+                className="w-full bg-[#1e8679] hover:bg-[#1e8679]/90 disabled:bg-gray-400 text-white px-6 py-2 md:py-4 rounded-sm font-bold text-sm md:text-lg flex items-center justify-center gap-2 transition-colors mb-4"
               >
-                <ShoppingCart size={24} />
+                <ShoppingCart className="size-5" />
                 {addedToCart ? "Added to Cart!" : "Add to Cart"}
               </button>
 
@@ -252,7 +248,7 @@ export default function ProductDetailsPage() {
               <button
                 onClick={handleBuyNow}
                 disabled={!product.inStock}
-                className="w-full bg-[#dd9933] hover:bg-[#cc8822] disabled:bg-gray-400 text-white px-6 py-4 rounded-lg font-bold text-lg transition-colors mb-6"
+                className="w-full bg-[#dd9933] hover:bg-[#cc8822] disabled:bg-gray-400 text-white px-6 py-2 md:py-4 rounded-lg font-bold text-sm md:text-lg transition-colors mb-6"
               >
                 Buy Now
               </button>
@@ -260,10 +256,7 @@ export default function ProductDetailsPage() {
               {/* Delivery Info */}
               <div className="space-y-4 pt-6 border-t border-gray-200">
                 <div className="flex items-start gap-4">
-                  <Truck
-                    size={24}
-                    className="text-blue-600 flex-shrink-0 mt-1"
-                  />
+                  <Truck size={24} className="text-blue-600 shrink-0 mt-1" />
                   <div>
                     <h4 className="font-semibold text-gray-900">
                       Free Delivery
@@ -275,7 +268,7 @@ export default function ProductDetailsPage() {
                 <div className="flex items-start gap-4">
                   <RotateCcw
                     size={24}
-                    className="text-blue-600 flex-shrink-0 mt-1"
+                    className="text-blue-600 shrink-0 mt-1"
                   />
                   <div>
                     <h4 className="font-semibold text-gray-900">
