@@ -88,7 +88,7 @@ export default function ProductCard({
         </div>
 
         {/* Content */}
-        <div className="p-4 flex flex-col flex-grow">
+        <div className="p-4 flex flex-col grow">
           {/* Category */}
           {category && (
             <span className="text-xs text-gray-500 uppercase tracking-wide mb-2">
@@ -126,17 +126,24 @@ export default function ProductCard({
           </div>
 
           {/* Add to Cart Button */}
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              onAddToCart?.();
-            }}
-            disabled={!inStock}
-            className="w-full bg-[#dd9933] hover:bg-[#cc8822] disabled:bg-gray-400 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center justify-center gap-2 text-sm"
-          >
-            <ShoppingCart size={18} />
-            {inStock ? "Add to Cart" : "Unavailable"}
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              disabled={!inStock}
+              className="w-full bg-[#dd9933] hover:bg-[#cc8822] disabled:bg-gray-400 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center justify-center gap-2 text-sm"
+            >
+              {inStock ? "Order now" : "Unavailable"}
+            </button>
+
+            <div
+              onClick={(e) => {
+                e.preventDefault();
+                onAddToCart?.();
+              }}
+              className="border-2 border-[#dd9933] rounded-full p-2 "
+            >
+              <ShoppingCart size={22} className="text-[#dd9933]" />
+            </div>
+          </div>
         </div>
       </div>
     </Link>

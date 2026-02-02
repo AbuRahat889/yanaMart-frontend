@@ -95,7 +95,7 @@ export default function Navbar({
               </div>
             </div>
           </div>
-          <div className="flex gap-3">
+          <div className=" gap-3 hidden md:flex">
             <FaFacebook />
             <FaLinkedin />
             <FaInstagram />
@@ -155,23 +155,6 @@ export default function Navbar({
               <Link href="/account" className="hidden sm:flex gap-1">
                 <User size={20} />
                 <span>Sign in</span>
-              </Link>
-
-              {/* <Link href="/wishlist" className="relative">
-                <Heart size={22} />
-                {wishlistCount > 0 && (
-                  <span className="badge absolute top-[-16] p-1 rounded-full bg-transparent right-0">
-                    {wishlistCount}
-                  </span>
-                )}
-              </Link> */}
-              <Link href="/wishlist" className="relative">
-                <Heart size={22} />
-                {wishlistCount > 0 && (
-                  <span className="absolute -top-2 -right-2 min-w-4.5 h-4.5 px-1 flex items-center justify-center rounded-full bg-red-500 text-white text-[10px] font-bold leading-none">
-                    {wishlistCount > 99 ? "99+" : wishlistCount}
-                  </span>
-                )}
               </Link>
 
               <Link href="/cart" className="relative">
