@@ -1,10 +1,9 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
-import { ShoppingCart, Heart } from "lucide-react";
-import Image, { StaticImageData } from "next/image";
 import defaultImage from "@/assets/image9.png";
+import Image from "next/image";
+import Link from "next/link";
+import { BiCartAdd } from "react-icons/bi";
 
 interface ProductCardProps {
   id: number;
@@ -45,7 +44,7 @@ export default function ProductCard({
         <div className="relative w-full h-48 bg-gray-200 overflow-hidden flex items-center justify-center group-hover:bg-gray-300  transition-colors">
           {images ? (
             <Image
-              src={images?.[0]}
+              src={images?.[0] || defaultImage}
               alt="product"
               height={800}
               width={800}
@@ -124,7 +123,8 @@ export default function ProductCard({
               }}
               className="border-2 border-[#dd9933] rounded-full p-1 md:p-2 "
             >
-              <ShoppingCart className="text-[#dd9933] size-6" />
+              <BiCartAdd className="text-[#dd9933] size-6" />
+              {/* <ShoppingCart className="text-[#dd9933] size-6" /> */}
             </div>
           </div>
         </div>

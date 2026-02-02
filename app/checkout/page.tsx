@@ -25,6 +25,7 @@ export default function CheckoutPage() {
     fullName: "",
     email: "",
     phone: "",
+    district: "",
     address: "",
   });
 
@@ -37,7 +38,9 @@ export default function CheckoutPage() {
   }, []);
 
   const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
   ) => {
     const { name, value } = e.target;
 
@@ -71,8 +74,8 @@ export default function CheckoutPage() {
 
     if (
       formData.fullName &&
-      formData.email &&
       formData.phone &&
+      formData.district &&
       formData.address
     ) {
       setStep("payment");
@@ -190,6 +193,12 @@ export default function CheckoutPage() {
                       Phone :
                     </p>
                     <p className="text-sm text-blue-900">{formData.phone}</p>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <p className="text-sm font-semibold text-blue-600">
+                      District :
+                    </p>
+                    <p className="text-sm text-blue-900">{formData.district}</p>
                   </div>
                   <div className="flex items-center gap-1">
                     <p className="text-sm font-semibold text-blue-600">
@@ -339,6 +348,82 @@ export default function CheckoutPage() {
                         {phoneError}
                       </p>
                     )}
+
+                    <select
+                      name="district"
+                      value={formData.district}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      required
+                    >
+                      <option value="" disabled>
+                        Select District
+                      </option>
+                      <option value="Bagerhat">Bagerhat</option>
+                      <option value="Bandarban">Bandarban</option>
+                      <option value="Barguna">Barguna</option>
+                      <option value="Barishal">Barishal</option>
+                      <option value="Bhola">Bhola</option>
+                      <option value="Bogura">Bogura</option>
+                      <option value="Brahmanbaria">Brahmanbaria</option>
+                      <option value="Chandpur">Chandpur</option>
+                      <option value="Chattogram">Chattogram</option>
+                      <option value="Chuadanga">Chuadanga</option>
+                      <option value="Cox's Bazar">Cox's Bazar</option>
+                      <option value="Cumilla">Cumilla</option>
+                      <option value="Dhaka">Dhaka</option>
+                      <option value="Dinajpur">Dinajpur</option>
+                      <option value="Faridpur">Faridpur</option>
+                      <option value="Feni">Feni</option>
+                      <option value="Gaibandha">Gaibandha</option>
+                      <option value="Gazipur">Gazipur</option>
+                      <option value="Gopalganj">Gopalganj</option>
+                      <option value="Habiganj">Habiganj</option>
+                      <option value="Jamalpur">Jamalpur</option>
+                      <option value="Jashore">Jashore</option>
+                      <option value="Jhalokati">Jhalokati</option>
+                      <option value="Jhenaidah">Jhenaidah</option>
+                      <option value="Joypurhat">Joypurhat</option>
+                      <option value="Khagrachhari">Khagrachhari</option>
+                      <option value="Khulna">Khulna</option>
+                      <option value="Kishoreganj">Kishoreganj</option>
+                      <option value="Kurigram">Kurigram</option>
+                      <option value="Kushtia">Kushtia</option>
+                      <option value="Lakshmipur">Lakshmipur</option>
+                      <option value="Lalmonirhat">Lalmonirhat</option>
+                      <option value="Madaripur">Madaripur</option>
+                      <option value="Magura">Magura</option>
+                      <option value="Manikganj">Manikganj</option>
+                      <option value="Meherpur">Meherpur</option>
+                      <option value="Moulvibazar">Moulvibazar</option>
+                      <option value="Munshiganj">Munshiganj</option>
+                      <option value="Mymensingh">Mymensingh</option>
+                      <option value="Naogaon">Naogaon</option>
+                      <option value="Narail">Narail</option>
+                      <option value="Narayanganj">Narayanganj</option>
+                      <option value="Narsingdi">Narsingdi</option>
+                      <option value="Natore">Natore</option>
+                      <option value="Nawabganj">Nawabganj</option>
+                      <option value="Netrokona">Netrokona</option>
+                      <option value="Nilphamari">Nilphamari</option>
+                      <option value="Noakhali">Noakhali</option>
+                      <option value="Pabna">Pabna</option>
+                      <option value="Panchagarh">Panchagarh</option>
+                      <option value="Patuakhali">Patuakhali</option>
+                      <option value="Pirojpur">Pirojpur</option>
+                      <option value="Rajbari">Rajbari</option>
+                      <option value="Rajshahi">Rajshahi</option>
+                      <option value="Rangamati">Rangamati</option>
+                      <option value="Rangpur">Rangpur</option>
+                      <option value="Satkhira">Satkhira</option>
+                      <option value="Shariatpur">Shariatpur</option>
+                      <option value="Sherpur">Sherpur</option>
+                      <option value="Sirajganj">Sirajganj</option>
+                      <option value="Sunamganj">Sunamganj</option>
+                      <option value="Sylhet">Sylhet</option>
+                      <option value="Tangail">Tangail</option>
+                      <option value="Thakurgaon">Thakurgaon</option>
+                    </select>
 
                     <textarea
                       name="address"
