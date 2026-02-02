@@ -300,7 +300,7 @@ export default function CheckoutPage() {
                     Shipping Information
                   </h2>
                   <form onSubmit={handleShippingSubmit} className="space-y-4">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-1 gap-4">
                       <input
                         type="text"
                         name="fullName"
@@ -310,7 +310,7 @@ export default function CheckoutPage() {
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                         required
                       />
-                      <input
+                      {/* <input
                         type="email"
                         name="email"
                         placeholder="Email Address"
@@ -318,7 +318,7 @@ export default function CheckoutPage() {
                         onChange={handleInputChange}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                         required
-                      />
+                      /> */}
                     </div>
 
                     <input
