@@ -13,6 +13,7 @@ import Image from "next/image";
 export default function CheckoutPage() {
   const router = useRouter();
   const { cart, cartCount, getTotalPrice, clearCart } = useCart();
+  console.log(cart, "here is cart");
   const [mounted, setMounted] = useState(false);
   const [step, setStep] = useState<"shipping" | "payment" | "confirmation">(
     "shipping",
@@ -474,16 +475,16 @@ export default function CheckoutPage() {
                 </h3>
 
                 <div className="space-y-3 mb-6 max-h-64 overflow-y-auto">
-                  {cart.map((item) => (
+                  {cart?.map((item) => (
                     <div
                       key={item.id}
                       className="flex gap-3 pb-3 border-b border-gray-200 last:border-0"
                     >
                       <Image
-                        src={item.images || "/placeholder.svg"}
+                        src={item.images?.[0] || "/placeholder.svg"}
                         alt={item.name}
-                        width={48}
-                        height={48}
+                        width={400}
+                        height={400}
                         className="w-12 h-12 object-cover rounded"
                       />
                       <div className="flex-1">

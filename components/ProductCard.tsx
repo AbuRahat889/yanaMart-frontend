@@ -18,7 +18,6 @@ interface ProductCardProps {
   inStock?: boolean;
   category?: string;
   onAddToCart?: () => void;
-  onAddToWishlist?: () => void;
 }
 
 export default function ProductCard({
@@ -33,14 +32,12 @@ export default function ProductCard({
   inStock = true,
   category,
   onAddToCart,
-  onAddToWishlist,
 }: ProductCardProps) {
   const discountPercentage =
     discount ||
     (originalPrice
       ? Math.round(((originalPrice - price) / originalPrice) * 100)
       : 0);
-  console.log(images, id, price, "image in product card");
   return (
     <Link href={`/products/${id}`}>
       <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-[#dd9933a6] hover:shadow-xl transition-shadow duration-300 h-full flex flex-col group cursor-pointer">
@@ -71,20 +68,6 @@ export default function ProductCard({
               <span className="text-white font-bold text-lg">Out of Stock</span>
             </div>
           )}
-
-          {/* Wishlist Button */}
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              onAddToWishlist?.();
-            }}
-            className="absolute top-3 left-3 bg-white/90 hover:bg-white text-gray-800 p-2 rounded-full transition-colors"
-          >
-            <Heart
-              size={20}
-              className="hover:fill-red-500 hover:text-red-500 transition-colors"
-            />
-          </button>
         </div>
 
         {/* Content */}

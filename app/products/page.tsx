@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { useCart } from "@/lib/cart-context";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -55,21 +55,17 @@ export default function ProductsPage() {
     }
   };
 
-  const handleAddToWishlist = (productId: number) => {
-    console.log("[v0] Added product to wishlist:", productId);
-  };
-
   return (
     <>
       <Navbar cartCount={cartCount} />
       <main className="bg-gray-50 min-h-screen flex flex-col">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="w-full max-w-7xl mx-auto px-4 md:px-6 py-8">
           <div className="flex flex-col md:flex-row gap-8">
             {/* Sidebar Filters */}
             <div
               className={`${showFilters ? "block" : "hidden md:block"} w-full md:w-64 shrink-0`}
             >
-              <div className="bg-white rounded-lg shadow p-6">
+              <div className="bg-white rounded-lg shadow p-3 md:p-6">
                 <h2 className="text-xl font-bold mb-6 flex items-center justify-between">
                   Filters
                   <button
@@ -163,9 +159,9 @@ export default function ProductsPage() {
             {/* Main Content */}
             <div className="flex-1">
               {/* Top Bar */}
-              <div className="flex justify-between items-center mb-6">
-                <div>
-                  <h1 className="text-3xl font-bold text-gray-900 mb-2">
+              <div className="flex flex-col md:flex-row items-center justify-between mb-6">
+                <div className="flex items-center justify-between gap-8 mb-5 md:mb-0">
+                  <h1 className="text-xl md:text-3xl font-bold text-gray-900 ">
                     All Products
                   </h1>
                   <p className="text-gray-600">
@@ -214,7 +210,6 @@ export default function ProductsPage() {
                       key={product.id}
                       {...product}
                       onAddToCart={() => handleAddToCart(product.id)}
-                      onAddToWishlist={() => handleAddToWishlist(product.id)}
                     />
                   ))}
                 </div>
