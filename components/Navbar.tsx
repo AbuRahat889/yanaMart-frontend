@@ -27,7 +27,6 @@ import {
 
 interface NavbarProps {
   cartCount?: number;
-  wishlistCount?: number;
 }
 
 const MAIN_CATEGORIES = [
@@ -50,10 +49,7 @@ const PRODUCT_CATEGORIES = [
 
 const CATEGORIES = [...MAIN_CATEGORIES, ...PRODUCT_CATEGORIES];
 
-export default function Navbar({
-  cartCount = 0,
-  wishlistCount = 0,
-}: NavbarProps) {
+export default function Navbar({ cartCount = 0 }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();

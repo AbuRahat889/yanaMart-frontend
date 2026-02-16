@@ -6,10 +6,26 @@ import Link from "next/link";
 import { BiCartAdd } from "react-icons/bi";
 
 interface ProductCardProps {
+  product: {
+    id: string;
+    productName: string;
+    productPrice: number;
+    discountPrice: number;
+    productStock: number;
+    rating: number;
+    totalReviews: number;
+    category?: {
+      categoryName: string;
+    };
+    productImages?: string[];
+  };
   onAddToCart?: () => void;
 }
 
-export default function ProductCard({ product, onAddToCart }: any) {
+export default function ProductCard({
+  product,
+  onAddToCart,
+}: ProductCardProps) {
   return (
     <Link href={`/products/${product?.id}`}>
       <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-[#dd9933a6] hover:shadow-xl transition-shadow duration-300 h-full flex flex-col group cursor-pointer">
@@ -18,7 +34,7 @@ export default function ProductCard({ product, onAddToCart }: any) {
           {product?.productImages && product?.productImages?.length > 0 ? (
             <Image
               src={product?.productImages[0] || defaultImage}
-              alt={product?.name}
+              alt={product?.productName}
               height={800}
               width={800}
               className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"

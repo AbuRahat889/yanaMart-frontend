@@ -14,7 +14,6 @@ import { useGetAllProductQuery } from "@/redux/api/productsApi";
 
 export default function Home() {
   const { addToCart, cartCount } = useCart();
-  const { toggleWishlist, wishlistCount } = useWishlist();
 
   const { data } = useGetAllProductQuery({
     page: 1,
@@ -36,17 +35,13 @@ export default function Home() {
     }
   };
 
-  const handleAddToWishlist = (productId: number) => {
-    toggleWishlist(productId);
-  };
-
   // console.log(mockProducts);
   const featuredProducts = data?.data?.data?.slice(0, 8);
-  const relatedProducts = data?.data?.data?.slice(2, 10);
+  const relatedProducts = data?.data?.data?.slice(0, 10);
 
   return (
     <>
-      <Navbar cartCount={cartCount} wishlistCount={wishlistCount} />
+      <Navbar cartCount={cartCount} />
 
       <main className="bg-white min-h-screen flex flex-col">
         {/* Hero Section */}
@@ -77,14 +72,13 @@ export default function Home() {
         </div>
 
         {/* Products Swiper */}
-        {/* <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 lg:px-8  w-full">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 lg:px-8  w-full">
           <ProductSwiper
             title="You Might Also Like"
             products={relatedProducts}
             onAddToCart={handleAddToCart}
-            onAddToWishlist={handleAddToWishlist}
           />
-        </div> */}
+        </div>
 
         {/* Call to Action */}
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full flex justify-center">

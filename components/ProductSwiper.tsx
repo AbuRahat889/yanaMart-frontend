@@ -5,16 +5,17 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import ProductCard from "./ProductCard";
 
 interface Product {
-  id: number;
-  name: string;
-  price: number;
-  originalPrice?: number;
-  images?: any;
-  discount?: number;
-  rating?: number;
-  reviews?: number;
-  inStock?: boolean;
-  category?: string;
+  id: string;
+  productName: string;
+  productPrice: number;
+  discountPrice: number;
+  productStock: number;
+  rating: number;
+  totalReviews: number;
+  category?: {
+    categoryName: string;
+  };
+  productImages?: string[];
 }
 
 interface ProductSwiperProps {
@@ -28,7 +29,6 @@ export default function ProductSwiper({
   title,
   products,
   onAddToCart,
-  onAddToWishlist,
 }: ProductSwiperProps) {
   const [scrollPosition, setScrollPosition] = useState(0);
   const containerRef = React.useRef<HTMLDivElement>(null);
@@ -58,7 +58,7 @@ export default function ProductSwiper({
   return (
     <div className="w-full">
       <h2 className="text-xl md:text-3xl font-bold mb-6 text-gray-900">
-        {title}
+        {title} dsgasgf
       </h2>
 
       <div className="relative">
@@ -70,12 +70,11 @@ export default function ProductSwiper({
           style={{ scrollBehavior: "smooth" }}
         >
           <div className="flex gap-4 pb-4 w-max">
-            {products.map((product) => (
+            {products?.map((product: any) => (
               <div key={product.id} className="w-60 shrink-0">
                 <ProductCard
-                  {...product}
-                  onAddToCart={() => onAddToCart?.(product.id)}
-                  onAddToWishlist={() => onAddToWishlist?.(product.id)}
+                  product={product}
+                  onAddToCart={() => onAddToCart?.(product?.id)}
                 />
               </div>
             ))}
