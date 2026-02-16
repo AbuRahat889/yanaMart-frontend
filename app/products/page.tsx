@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useCart } from "@/lib/cart-context";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -12,34 +12,54 @@ import {
   sortProducts,
 } from "@/lib/mockData";
 import { ChevronDown } from "lucide-react";
+import { useGetAllProductQuery } from "@/redux/api/productsApi";
 
-type SortOption = "price-low" | "price-high" | "rating" | "newest" | "discount";
+type SortOption =
+  | "priceLow"
+  | "priceHigh"
+  | "ratingHigh"
+  | "newest"
+  | "biggestDiscount"
+  | "";
 
 export default function ProductsPage() {
   const { addToCart, cartCount } = useCart();
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [selectedSort, setSelectedSort] = useState<SortOption>("newest");
-  const [priceRange, setPriceRange] = useState<[number, number]>([0, 500]);
+  const [selectedSort, setSelectedSort] = useState<SortOption>("");
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, 0]);
+  const [debouncedPriceRange, setDebouncedPriceRange] = useState<
+    [number, number]
+  >([0, 0]);
   const [showFilters, setShowFilters] = useState(true);
 
-  const filteredProducts = useMemo(() => {
-    let products = mockProducts;
+  // Debounce price range changes
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedPriceRange(priceRange);
+    }, 500); // 500ms debounce
 
-    // Filter by category
-    if (selectedCategory !== "All") {
-      products = products.filter((p) => p.category === selectedCategory);
-    }
+    return () => clearTimeout(handler);
+  }, [priceRange]);
 
-    // Filter by price
-    products = filterProductsByPrice(products, priceRange[0], priceRange[1]);
+  // Only pass params if they have meaningful values
+  const queryParams: any = { page: 1, limit: 19 };
+  if (debouncedPriceRange[0] > 0) queryParams.minPrice = debouncedPriceRange[0];
+  if (debouncedPriceRange[1] > 0) queryParams.maxPrice = debouncedPriceRange[1];
+  if (selectedSort) queryParams.sortBy = selectedSort;
 
-    // Sort
-    products = sortProducts(products, selectedSort);
+  const { data } = useGetAllProductQuery(queryParams);
+  const products = data?.data?.data ?? [];
 
-    return products;
-  }, [selectedCategory, priceRange, selectedSort]);
+  // Calculate min and max prices from products
+  const prices = products.map((p: any) => p.productPrice);
+  const minPrice = prices.length ? Math.min(...prices) : 0;
+  const maxPrice = prices.length ? Math.max(...prices) : 0;
 
-  const maxPrice = Math.max(...mockProducts.map((p) => p.price));
+  // Initialize price range once after fetching products
+  useEffect(() => {
+    setPriceRange([minPrice, maxPrice]);
+    setDebouncedPriceRange([minPrice, maxPrice]);
+  }, [minPrice, maxPrice]);
 
   const handleAddToCart = (productId: number) => {
     const product = mockProducts.find((p) => p.id === productId);
@@ -147,7 +167,7 @@ export default function ProductsPage() {
                   onClick={() => {
                     setSelectedCategory("All");
                     setPriceRange([0, maxPrice]);
-                    setSelectedSort("newest");
+                    setSelectedSort("");
                   }}
                   className="w-full bg-gray-200 hover:bg-gray-300 text-gray-900 py-2 rounded-lg font-medium transition-colors"
                 >
@@ -165,7 +185,7 @@ export default function ProductsPage() {
                     All Products
                   </h1>
                   <p className="text-gray-600">
-                    Showing {filteredProducts.length} products
+                    Showing {data?.data?.meta?.total} products
                   </p>
                 </div>
 
@@ -188,11 +208,13 @@ export default function ProductsPage() {
                       }
                       className="appearance-none bg-white border border-gray-300 text-gray-900 px-4 py-2 rounded-lg font-medium hover:bg-gray-50 transition-colors pr-10 cursor-pointer"
                     >
+                      {/* biggestDiscount,ratingHigh,priceHigh,priceLow,oldest,newest, */}
+                      <option value="">All</option>
                       <option value="newest">Newest</option>
-                      <option value="price-low">Price: Low to High</option>
-                      <option value="price-high">Price: High to Low</option>
-                      <option value="rating">Highest Rated</option>
-                      <option value="discount">Biggest Discount</option>
+                      <option value="priceLow">Price: Low to High</option>
+                      <option value="priceHigh">Price: High to Low</option>
+                      <option value="ratingHigh">Highest Rated</option>
+                      <option value="biggestDiscount">Biggest Discount</option>
                     </select>
                     <ChevronDown
                       size={16}
@@ -203,12 +225,12 @@ export default function ProductsPage() {
               </div>
 
               {/* Products Grid */}
-              {filteredProducts.length > 0 ? (
+              {products?.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {filteredProducts.map((product) => (
+                  {products.map((product: any) => (
                     <ProductCard
                       key={product.id}
-                      {...product}
+                      product={product}
                       onAddToCart={() => handleAddToCart(product.id)}
                     />
                   ))}

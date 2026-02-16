@@ -6,10 +6,10 @@ const ProductApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     //login user
     getAllProduct: build.query({
-      query: ({ page, limit }) => ({
+      query: (params) => ({
         url: `/products`,
         method: "GET",
-        params: { page, limit },
+        params,
       }),
       providesTags: ["products"],
     }),

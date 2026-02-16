@@ -19,7 +19,6 @@ export default function Home() {
     page: 1,
     limit: 19,
   });
-  console.log(data?.data?.data);
 
   const handleAddToCart = (productId: number) => {
     const product = data?.data?.data?.find((p: any) => p.id === productId);
