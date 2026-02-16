@@ -10,13 +10,20 @@ import ProductSwiper from "@/components/ProductSwiper";
 import { mockProducts } from "@/lib/mockData";
 import offerImage from "@/assets/offer.jpg";
 import Image from "next/image";
+import { useGetAllProductQuery } from "@/redux/api/productsApi";
 
 export default function Home() {
   const { addToCart, cartCount } = useCart();
   const { toggleWishlist, wishlistCount } = useWishlist();
 
+  const { data } = useGetAllProductQuery({
+    page: 1,
+    limit: 19,
+  });
+  console.log(data?.data?.data);
+
   const handleAddToCart = (productId: number) => {
-    const product = mockProducts.find((p) => p.id === productId);
+    const product = data?.data?.data?.find((p: any) => p.id === productId);
     if (product) {
       addToCart({
         id: product.id,
@@ -33,9 +40,9 @@ export default function Home() {
     toggleWishlist(productId);
   };
 
-  console.log(mockProducts);
-  const featuredProducts = mockProducts.slice(0, 8);
-  const relatedProducts = mockProducts.slice(2, 10);
+  // console.log(mockProducts);
+  const featuredProducts = data?.data?.data?.slice(0, 8);
+  const relatedProducts = data?.data?.data?.slice(2, 10);
 
   return (
     <>
@@ -59,26 +66,25 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredProducts.map((product) => (
+            {featuredProducts?.map((product: any) => (
               <ProductCard
                 key={product.id}
-                {...product}
+                product={product}
                 onAddToCart={() => handleAddToCart(product.id)}
-                onAddToWishlist={() => handleAddToWishlist(product.id)}
               />
             ))}
           </div>
         </div>
 
         {/* Products Swiper */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 lg:px-8  w-full">
+        {/* <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 lg:px-8  w-full">
           <ProductSwiper
             title="You Might Also Like"
             products={relatedProducts}
             onAddToCart={handleAddToCart}
             onAddToWishlist={handleAddToWishlist}
           />
-        </div>
+        </div> */}
 
         {/* Call to Action */}
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full flex justify-center">
