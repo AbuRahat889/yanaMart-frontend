@@ -27,6 +27,9 @@ export default function ProductsPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedSort, setSelectedSort] = useState<SortOption>("");
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 0]);
+  const [defaultPriceRange, setDefaultPriceRange] = useState<[number, number]>([
+    0, 0,
+  ]);
   const [debouncedPriceRange, setDebouncedPriceRange] = useState<
     [number, number]
   >([0, 0]);
@@ -36,7 +39,7 @@ export default function ProductsPage() {
   useEffect(() => {
     const handler = setTimeout(() => {
       setDebouncedPriceRange(priceRange);
-    }, 500); // 500ms debounce
+    }, 500);
 
     return () => clearTimeout(handler);
   }, [priceRange]);
@@ -57,8 +60,11 @@ export default function ProductsPage() {
 
   // Initialize price range once after fetching products
   useEffect(() => {
-    setPriceRange([minPrice, maxPrice]);
-    setDebouncedPriceRange([minPrice, maxPrice]);
+    if (minPrice && maxPrice && priceRange[0] === 0 && priceRange[1] === 0) {
+      setDefaultPriceRange([minPrice, maxPrice]);
+      setPriceRange([minPrice, maxPrice]);
+      setDebouncedPriceRange([minPrice, maxPrice]);
+    }
   }, [minPrice, maxPrice]);
 
   const handleAddToCart = (productId: number) => {
@@ -127,8 +133,8 @@ export default function ProductsPage() {
                   <div className="space-y-4">
                     <input
                       type="range"
-                      min="0"
-                      max={maxPrice}
+                      min={defaultPriceRange[0]}
+                      max={defaultPriceRange[1]}
                       value={priceRange[0]}
                       onChange={(e) =>
                         setPriceRange([
@@ -138,10 +144,11 @@ export default function ProductsPage() {
                       }
                       className="w-full cursor-pointer"
                     />
+
                     <input
                       type="range"
-                      min="0"
-                      max={maxPrice}
+                      min={defaultPriceRange[0]}
+                      max={defaultPriceRange[1]}
                       value={priceRange[1]}
                       onChange={(e) =>
                         setPriceRange([
@@ -151,6 +158,7 @@ export default function ProductsPage() {
                       }
                       className="w-full cursor-pointer"
                     />
+
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-gray-600">
                         ${priceRange[0].toFixed(0)}
@@ -165,9 +173,8 @@ export default function ProductsPage() {
                 {/* Reset Filters */}
                 <button
                   onClick={() => {
-                    setSelectedCategory("All");
-                    setPriceRange([0, maxPrice]);
-                    setSelectedSort("");
+                    setPriceRange(defaultPriceRange);
+                    setDebouncedPriceRange(defaultPriceRange);
                   }}
                   className="w-full bg-gray-200 hover:bg-gray-300 text-gray-900 py-2 rounded-lg font-medium transition-colors"
                 >
