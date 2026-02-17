@@ -1,17 +1,15 @@
 'use client';
 
-import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import Navbar from '@/components/Navbar';
 import { useCart } from '@/lib/cart-context';
-import { useWishlist } from '@/lib/wishlist-context';
 
 export default function PrivacyPage() {
   const { cartCount } = useCart();
-  const { wishlistCount } = useWishlist();
 
   return (
     <>
-      <Navbar cartCount={cartCount} wishlistCount={wishlistCount} />
+      <Navbar cartCount={cartCount}  />
 
       <main className="bg-gray-50 min-h-screen py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

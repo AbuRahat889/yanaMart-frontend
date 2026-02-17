@@ -26,6 +26,10 @@ export default function ProductCard({
   product,
   onAddToCart,
 }: ProductCardProps) {
+  const discountedPrice =
+    product?.productPrice -
+    product?.productPrice * (product?.discountPrice / 100);
+
   return (
     <Link href={`/products/${product?.id}`}>
       <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-[#dd9933a6] hover:shadow-xl transition-shadow duration-300 h-full flex flex-col group cursor-pointer">
@@ -52,7 +56,7 @@ export default function ProductCard({
           {/* Discount Tag */}
           {product?.discountPrice > 0 && (
             <div className="absolute top-3 right-3 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">
-              -{product?.discountPrice}%
+              {product?.discountPrice}% OFF
             </div>
           )}
 
@@ -96,7 +100,10 @@ export default function ProductCard({
           {/* Price */}
           <div className="flex items-center gap-2 mb-4">
             <span className="text-lg font-bold text-gray-900">
-              ${product?.productPrice}
+              $
+              {product?.discountPrice > 0
+                ? discountedPrice.toFixed(2)
+                : product?.productPrice.toFixed(2)}
             </span>
 
             <span className="text-sm text-gray-400 line-through">

@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { CartProvider } from "@/lib/cart-context";
-import { WishlistProvider } from "@/lib/wishlist-context";
 import "./globals.css";
 import ReduxProvider from "@/redux/provider/ReduxProvider";
 
@@ -27,10 +26,8 @@ export default function RootLayout({
       <body className={`font-sans antialiased`} cz-shortcut-listen="true">
         <ReduxProvider>
           <CartProvider>
-            <WishlistProvider>
-              {children}
-              <Analytics />
-            </WishlistProvider>
+            {children}
+            <Analytics />
           </CartProvider>
         </ReduxProvider>
       </body>

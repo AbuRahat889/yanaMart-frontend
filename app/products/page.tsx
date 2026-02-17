@@ -21,7 +21,6 @@ type SortOption =
 export default function ProductsPage() {
   const { addToCart, cartCount } = useCart();
   const [selectedCategory, setSelectedCategory] = useState("All");
-  console.log(selectedCategory);
   const [selectedSort, setSelectedSort] = useState<SortOption>("");
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 0]);
   const [defaultPriceRange, setDefaultPriceRange] = useState<[number, number]>([
@@ -51,7 +50,6 @@ export default function ProductsPage() {
 
   // get all categorys from api
   const { data: categoryData } = useGetAllCategorysQuery("");
-  console.log(categoryData?.data?.data, "categoryData");
   // get all products from api
   const { data } = useGetAllProductQuery(queryParams);
   const products = data?.data?.data ?? [];

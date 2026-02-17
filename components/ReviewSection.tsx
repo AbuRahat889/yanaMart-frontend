@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import { formatDateTime } from "@/lib/utils";
+import { useGetProductReviewsQuery } from "@/redux/api/reviewsApi";
 import { Star } from "lucide-react";
+import { useState } from "react";
 
 interface Review {
-  id: number;
+  id: string;
   author: string;
   rating: number;
   title: string;
@@ -14,43 +16,43 @@ interface Review {
 }
 
 interface ReviewSectionProps {
-  productId: number;
+  productId: string;
   averageRating: number;
   totalReviews: number;
 }
 
-const mockReviews: Review[] = [
-  {
-    id: 1,
-    author: "Sarah M.",
-    rating: 5,
-    title: "Excellent product!",
-    content:
-      "Great quality and very fast delivery. Highly recommended for anyone looking for value for money.",
-    date: "2 weeks ago",
-    helpful: 24,
-  },
-  {
-    id: 2,
-    author: "John D.",
-    rating: 4,
-    title: "Good but could be better",
-    content:
-      "Nice product overall. Works as described but packaging could be more secure for shipping.",
-    date: "1 month ago",
-    helpful: 12,
-  },
-  {
-    id: 3,
-    author: "Emma L.",
-    rating: 5,
-    title: "Perfect purchase",
-    content:
-      "Exceeded my expectations! The quality is premium and customer service was outstanding.",
-    date: "1 month ago",
-    helpful: 18,
-  },
-];
+// const mockReviews: Review[] = [
+//   {
+//     id: 1,
+//     author: "Sarah M.",
+//     rating: 5,
+//     title: "Excellent product!",
+//     content:
+//       "Great quality and very fast delivery. Highly recommended for anyone looking for value for money.",
+//     date: "2 weeks ago",
+//     helpful: 24,
+//   },
+//   {
+//     id: 2,
+//     author: "John D.",
+//     rating: 4,
+//     title: "Good but could be better",
+//     content:
+//       "Nice product overall. Works as described but packaging could be more secure for shipping.",
+//     date: "1 month ago",
+//     helpful: 12,
+//   },
+//   {
+//     id: 3,
+//     author: "Emma L.",
+//     rating: 5,
+//     title: "Perfect purchase",
+//     content:
+//       "Exceeded my expectations! The quality is premium and customer service was outstanding.",
+//     date: "1 month ago",
+//     helpful: 18,
+//   },
+// ];
 
 export default function ReviewSection({
   productId,
@@ -67,6 +69,13 @@ export default function ReviewSection({
     { stars: 2, count: 12 },
     { stars: 1, count: 8 },
   ];
+
+  // Fetch reviews for the product
+  const { data: reviewsData } = useGetProductReviewsQuery(productId, {
+    skip: !productId,
+  });
+
+  console.log(reviewsData?.data);
 
   return (
     <div className="bg-white rounded-lg shadow-md p-8">
@@ -204,15 +213,26 @@ export default function ReviewSection({
 
       {/* Reviews List */}
       <div className="space-y-6">
-        {mockReviews.map((review) => (
+        {reviewsData?.data?.reviews?.map((review: any) => (
           <div
             key={review.id}
             className="border-t border-gray-200 pt-6 first:border-t-0"
           >
             <div className="flex justify-between items-start mb-3">
-              <div>
-                <h4 className="font-semibold text-gray-900">{review.author}</h4>
-                <p className="text-sm text-gray-600">{review.date}</p>
+              <div className="flex items-center gap-3">
+                <div className="bg-[#248075b8] rounded-full h-10 w-10 flex items-center justify-center">
+                  <p className="text-lg font-bold text-white">
+                    {review.userName?.slice(0, 2).toUpperCase() || "U"}
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-gray-900">
+                    {review.userName}
+                  </h4>
+                  <p className="text-sm text-gray-600">
+                    {formatDateTime(review.createdAt)}
+                  </p>
+                </div>
               </div>
               <div className="flex gap-1">
                 {[...Array(5)].map((_, i) => (
@@ -229,10 +249,10 @@ export default function ReviewSection({
               </div>
             </div>
             <h5 className="font-semibold text-gray-900 mb-2">{review.title}</h5>
-            <p className="text-gray-600 mb-4">{review.content}</p>
-            <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+            <p className="text-gray-600 mb-4">{review.comment}</p>
+            {/* <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
               Helpful ({review.helpful})
-            </button>
+            </button> */}
           </div>
         ))}
       </div>

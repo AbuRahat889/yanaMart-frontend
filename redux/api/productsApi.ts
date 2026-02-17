@@ -4,7 +4,7 @@ import { baseApi } from "./baseApi";
 
 const ProductApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
-    //login user
+    //get all products
     getAllProduct: build.query({
       query: (params) => ({
         url: `/products`,
@@ -13,8 +13,28 @@ const ProductApi = baseApi.injectEndpoints({
       }),
       providesTags: ["products"],
     }),
+    //get single product
+    getSingleProduct: build.query({
+      query: (id) => ({
+        url: `/products/${id}`,
+        method: "GET",
+      }),
+      providesTags: ["products"],
+    }),
+    //get related products
+    getRelatedProduct: build.query({
+      query: (id) => ({
+        url: `/products/${id}/related`,
+        method: "GET",
+      }),
+      providesTags: ["products"],
+    }),
   }),
 });
 
-export const { useGetAllProductQuery } = ProductApi;
+export const {
+  useGetAllProductQuery,
+  useGetSingleProductQuery,
+  useGetRelatedProductQuery,
+} = ProductApi;
 export default ProductApi;

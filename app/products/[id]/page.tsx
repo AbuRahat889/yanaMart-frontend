@@ -1,29 +1,35 @@
 "use client";
 
-import { useState } from "react";
-import { useParams, useRouter } from "next/navigation";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ReviewSection from "@/components/ReviewSection";
+import Navbar from "@/components/Navbar";
 import ProductSwiper from "@/components/ProductSwiper";
-import { mockProducts } from "@/lib/mockData";
+import ReviewSection from "@/components/ReviewSection";
 import { useCart } from "@/lib/cart-context";
-import { ShoppingCart, Heart, Truck, RotateCcw } from "lucide-react";
+import {
+  useGetRelatedProductQuery,
+  useGetSingleProductQuery,
+} from "@/redux/api/productsApi";
+import { RotateCcw, ShoppingCart, Truck } from "lucide-react";
 import Image from "next/image";
+import { useParams, useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function ProductDetailsPage() {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [quantity, setQuantity] = useState(1);
+  const [addedToCart, setAddedToCart] = useState(false);
   const params = useParams();
   const router = useRouter();
   const { addToCart, cartCount } = useCart();
-  const productId = Number(params.id);
+  const productId = params.id;
 
-  const product = mockProducts.find((p) => p.id === productId);
-  const [quantity, setQuantity] = useState(1);
-  const [addedToCart, setAddedToCart] = useState(false);
-  const relatedProducts = mockProducts
-    .filter((p) => p.category === product?.category && p.id !== productId)
-    .slice(0, 6);
+  const { data } = useGetSingleProductQuery(productId, { skip: !productId });
+  const product = data?.data;
+
+  const { data: relatedData } = useGetRelatedProductQuery(productId, {
+    skip: !productId,
+  });
+  const relatedProducts = relatedData?.data || [];
 
   if (!product) {
     return (
@@ -39,12 +45,12 @@ export default function ProductDetailsPage() {
 
   const handleAddToCart = () => {
     addToCart({
-      id: product.id,
-      name: product.name,
-      price: product.price,
+      id: product?.id,
+      name: product?.name,
+      price: product?.price,
       quantity: quantity,
-      images: product.images,
-      discount: product.discount,
+      images: product?.images,
+      discount: product?.discount,
     });
     setAddedToCart(true);
     setTimeout(() => setAddedToCart(false), 2000);
@@ -52,12 +58,12 @@ export default function ProductDetailsPage() {
 
   const handleBuyNow = () => {
     addToCart({
-      id: product.id,
-      name: product.name,
-      price: product.price,
+      id: product?.id,
+      name: product?.name,
+      price: product?.price,
       quantity: quantity,
-      images: product.images,
-      discount: product.discount,
+      images: product?.images,
+      discount: product?.discount,
     });
     router.push("/checkout");
   };
@@ -69,6 +75,10 @@ export default function ProductDetailsPage() {
       setQuantity((prev) => prev - 1);
     }
   };
+
+  const discountedPrice =
+    product?.productPrice -
+    product?.productPrice * (product?.discountPrice / 100);
 
   return (
     <>
@@ -86,13 +96,13 @@ export default function ProductDetailsPage() {
             </a>
             <span>/</span>
             <a
-              href={`/products?category=${product.category}`}
+              href={`/products?category=${product?.category?.categoryName}`}
               className="text-[#dd9933]"
             >
-              {product.category}
+              {product?.category?.categoryName}
             </a>
             <span>/</span>
-            <span className="text-gray-900">{product.name}</span>
+            <span className="text-gray-900">{product?.productName}</span>
           </div>
         </div>
 
@@ -102,14 +112,15 @@ export default function ProductDetailsPage() {
             {/* Product Image */}
             <div className="bg-white rounded-lg shadow p-6 top-24 h-fit">
               <div className="relative w-full h-96 bg-gray-200 rounded-lg flex items-center justify-center mb-4 overflow-hidden group">
-                {product.images ? (
+                {product?.productImages ? (
                   <Image
                     src={
-                      product.images && product.images.length > 0
-                        ? product.images[selectedImageIndex]
+                      product?.productImages &&
+                      product?.productImages.length > 0
+                        ? product?.productImages[selectedImageIndex]
                         : "/placeholder.svg"
                     }
-                    alt={product.name}
+                    alt={product?.productName}
                     height={900}
                     width={900}
                     priority
@@ -120,9 +131,9 @@ export default function ProductDetailsPage() {
                 )}
 
                 {/* Discount Badge */}
-                {product.discount && (
+                {product?.discount && (
                   <div className="absolute top-4 right-4 bg-red-500 text-white px-4 py-2 rounded-full font-bold text-lg">
-                    -{product.discount}%
+                    -{product?.discountPrice}%
                   </div>
                 )}
               </div>
@@ -130,25 +141,26 @@ export default function ProductDetailsPage() {
               {/* Product Image Gallery */}
               <div className="bg-white rounded-lg  sticky py-3 ">
                 {/* Image Thumbnails */}
-                {product.images && product.images.length > 1 && (
-                  <div className="flex gap-3 overflow-x-auto">
-                    {product.images.map((img: any, index: number) => (
-                      <Image
-                        key={index}
-                        src={img}
-                        alt={`${product.name} ${index + 1}`}
-                        height={900}
-                        width={900}
-                        className={`w-20 h-20 object-cover rounded-lg cursor-pointer border-2 ${
-                          selectedImageIndex === index
-                            ? "border-[#dd9933]"
-                            : "border-gray-200"
-                        }`}
-                        onClick={() => setSelectedImageIndex(index)}
-                      />
-                    ))}
-                  </div>
-                )}
+                {product?.productImages &&
+                  product?.productImages.length > 1 && (
+                    <div className="flex gap-3 overflow-x-auto">
+                      {product?.productImages.map((img: any, index: number) => (
+                        <Image
+                          key={index}
+                          src={img}
+                          alt={`${product?.productName} ${index + 1}`}
+                          height={900}
+                          width={900}
+                          className={`w-20 h-20 object-cover rounded-lg cursor-pointer border-2 ${
+                            selectedImageIndex === index
+                              ? "border-[#dd9933]"
+                              : "border-gray-200"
+                          }`}
+                          onClick={() => setSelectedImageIndex(index)}
+                        />
+                      ))}
+                    </div>
+                  )}
               </div>
             </div>
 
@@ -157,52 +169,55 @@ export default function ProductDetailsPage() {
               {/* Category and Rating */}
               <div className="flex items-center justify-between mb-4">
                 <span className="text-sm font-semibold text-blue-600 uppercase">
-                  {product.category}
+                  {product?.category?.categoryName}
                 </span>
                 <div className="flex items-center gap-2">
                   <div className="flex text-yellow-400">
                     {[...Array(5)].map((_, i) => (
                       <span key={i}>
-                        {i < Math.round(product.rating) ? "★" : "☆"}
+                        {i < Math.round(product?.rating) ? "★" : "☆"}
                       </span>
                     ))}
                   </div>
                   <span className="text-sm text-gray-600">
-                    ({product.reviews} reviews)
+                    ({product?.totalReviews} reviews)
                   </span>
                 </div>
               </div>
 
               {/* Product Name */}
               <h1 className="text-xl md:text-3xl font-bold text-gray-900 mb-2 md:mb-4">
-                {product.name}
+                {product?.productName}
               </h1>
 
               {/* Description */}
               <p className="text-sm md:text-base text-gray-600 mb-6">
-                {product.longDescription}
+                {product?.shortDescription}
               </p>
 
               {/* Price */}
               <div className="flex items-baseline gap-4 mb-3 md:mb-6">
                 <span className="text-3xl md:text-4xl font-bold text-gray-900">
-                  ${product.price.toFixed(2)}
+                  $
+                  {product?.discountPrice > 0
+                    ? discountedPrice.toFixed(2)
+                    : product?.productPrice.toFixed(2)}
                 </span>
-                {product.originalPrice && (
+                {product?.discountPrice && (
                   <span className="text-xl text-gray-400 line-through">
-                    ${product.originalPrice.toFixed(2)}
+                    ${product?.productPrice}
                   </span>
                 )}
-                {product.discount && (
+                {product?.discountPrice && (
                   <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">
-                    Save {product.discount}%
+                    Save {product?.discountPrice}%
                   </span>
                 )}
               </div>
 
               {/* Stock Status */}
               <div className="mb-3 md:mb-6">
-                {product.inStock ? (
+                {product?.productStock ? (
                   <p className="text-green-600 font-semibold">In Stock</p>
                 ) : (
                   <p className="text-red-600 font-semibold">Out of Stock</p>
@@ -237,7 +252,7 @@ export default function ProductDetailsPage() {
               {/* Add to Cart Button */}
               <button
                 onClick={handleAddToCart}
-                disabled={!product.inStock}
+                disabled={!product?.productStock}
                 className="w-full bg-[#1e8679] hover:bg-[#1e8679]/90 disabled:bg-gray-400 text-white px-6 py-2 md:py-4 rounded-sm font-bold text-sm md:text-lg flex items-center justify-center gap-2 transition-colors mb-4"
               >
                 <ShoppingCart className="size-5" />
@@ -247,7 +262,7 @@ export default function ProductDetailsPage() {
               {/* Order Button */}
               <button
                 onClick={handleBuyNow}
-                disabled={!product.inStock}
+                disabled={!product?.productStock}
                 className="w-full bg-[#dd9933] hover:bg-[#cc8822] disabled:bg-gray-400 text-white px-6 py-2 md:py-4 rounded-lg font-bold text-sm md:text-lg transition-colors mb-6"
               >
                 Buy Now
@@ -285,26 +300,24 @@ export default function ProductDetailsPage() {
 
           {/* Specifications */}
           <div className="bg-white rounded-lg shadow p-8 mb-12">
-            <h2 className="text-2xl font-bold mb-6">Specifications</h2>
+            <h2 className="text-2xl font-bold mb-6">Product Specifications</h2>
             <div className="grid md:grid-cols-2 gap-6">
-              {Object.entries(product.specs).map(([key, value]) => (
-                <div
-                  key={key}
-                  className="flex justify-between items-center pb-4 border-b border-gray-200 last:border-b-0"
-                >
-                  <span className="font-medium text-gray-700">{key}</span>
-                  <span className="text-gray-600">{value}</span>
-                </div>
-              ))}
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: product?.productDescription || "",
+                }}
+              />
             </div>
           </div>
 
           {/* Reviews */}
-          <ReviewSection
-            productId={productId}
-            averageRating={product.rating}
-            totalReviews={product.reviews}
-          />
+          {productId && typeof productId === "string" && (
+            <ReviewSection
+              productId={productId}
+              averageRating={product?.rating}
+              totalReviews={product?.totalReviews}
+            />
+          )}
 
           {/* Related Products */}
           {relatedProducts.length > 0 && (
