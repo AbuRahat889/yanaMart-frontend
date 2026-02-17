@@ -5,7 +5,7 @@ import CategoryApi from "./categoryApi";
 
 const ReviewsApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
-    //login user
+    //get all categories
     getProductReviews: build.query({
       query: (id) => ({
         url: `/products/${id}/reviews`,
@@ -13,8 +13,18 @@ const ReviewsApi = baseApi.injectEndpoints({
       }),
       providesTags: ["products", "reviews"],
     }),
+    //login user
+    createProductReviews: build.mutation({
+      query: (data) => ({
+        url: `/products/${data.productId}/reviews`,
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["products", "reviews"],
+    }),
   }),
 });
 
-export const { useGetProductReviewsQuery } = ReviewsApi;
+export const { useGetProductReviewsQuery, useCreateProductReviewsMutation } =
+  ReviewsApi;
 export default ReviewsApi;

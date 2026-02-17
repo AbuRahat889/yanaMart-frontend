@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { CartProvider } from "@/lib/cart-context";
 import "./globals.css";
 import ReduxProvider from "@/redux/provider/ReduxProvider";
+import { Toaster } from "sonner";
 
 const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
@@ -26,6 +27,7 @@ export default function RootLayout({
       <body className={`font-sans antialiased`} cz-shortcut-listen="true">
         <ReduxProvider>
           <CartProvider>
+            <Toaster position="top-right" richColors />
             {children}
             <Analytics />
           </CartProvider>

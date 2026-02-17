@@ -13,6 +13,7 @@ import { RotateCcw, ShoppingCart, Truck } from "lucide-react";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
+import { FaBangladeshiTakaSign } from "react-icons/fa6";
 
 export default function ProductDetailsPage() {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -85,7 +86,7 @@ export default function ProductDetailsPage() {
       <Navbar cartCount={cartCount} />
       <main className="bg-gray-50 min-h-screen">
         {/* Breadcrumb */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-3 lg:px-8 py-4">
           <div className="flex items-center gap-2 text-sm text-gray-600">
             <a href="/" className="text-[#dd9933]">
               Home
@@ -107,10 +108,10 @@ export default function ProductDetailsPage() {
         </div>
 
         {/* Product Details */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="max-w-7xl mx-auto px-0 lg:px-8 py-8">
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             {/* Product Image */}
-            <div className="bg-white rounded-lg shadow p-6 top-24 h-fit">
+            <div className="bg-white rounded-lg shadow p-3 md:p-6 top-24 h-fit">
               <div className="relative w-full h-96 bg-gray-200 rounded-lg flex items-center justify-center mb-4 overflow-hidden group">
                 {product?.productImages ? (
                   <Image
@@ -197,15 +198,16 @@ export default function ProductDetailsPage() {
 
               {/* Price */}
               <div className="flex items-baseline gap-4 mb-3 md:mb-6">
-                <span className="text-3xl md:text-4xl font-bold text-gray-900">
-                  $
+                <span className="text-3xl md:text-4xl font-bold text-gray-900 flex items-center gap-1">
+                  <FaBangladeshiTakaSign className="size-7" />
                   {product?.discountPrice > 0
                     ? discountedPrice.toFixed(2)
                     : product?.productPrice.toFixed(2)}
                 </span>
                 {product?.discountPrice && (
-                  <span className="text-xl text-gray-400 line-through">
-                    ${product?.productPrice}
+                  <span className="text-xl text-gray-400 line-through flex items-center gap-1">
+                    <FaBangladeshiTakaSign className="text-sm" />{" "}
+                    {product?.productPrice}
                   </span>
                 )}
                 {product?.discountPrice && (

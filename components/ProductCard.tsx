@@ -4,6 +4,7 @@ import defaultImage from "@/assets/image9.png";
 import Image from "next/image";
 import Link from "next/link";
 import { BiCartAdd } from "react-icons/bi";
+import { FaBangladeshiTakaSign } from "react-icons/fa6";
 
 interface ProductCardProps {
   product: {
@@ -99,15 +100,16 @@ export default function ProductCard({
 
           {/* Price */}
           <div className="flex items-center gap-2 mb-4">
-            <span className="text-lg font-bold text-gray-900">
-              $
+            <span className="text-lg font-bold text-gray-900 flex items-center gap-1">
+              <FaBangladeshiTakaSign className="text-sm" />
               {product?.discountPrice > 0
                 ? discountedPrice.toFixed(2)
                 : product?.productPrice.toFixed(2)}
             </span>
 
-            <span className="text-sm text-gray-400 line-through">
-              ${product?.productPrice}
+            <span className="text-sm text-gray-400 line-through flex items-center ">
+              <FaBangladeshiTakaSign className="size-3" />{" "}
+              {product?.productPrice}
             </span>
           </div>
 

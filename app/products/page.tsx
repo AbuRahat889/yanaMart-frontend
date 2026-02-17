@@ -9,6 +9,7 @@ import { useGetAllCategorysQuery } from "@/redux/api/categoryApi";
 import { useGetAllProductQuery } from "@/redux/api/productsApi";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
+import { FaBangladeshiTakaSign } from "react-icons/fa6";
 
 type SortOption =
   | "priceLow"
@@ -164,11 +165,13 @@ export default function ProductsPage() {
                     />
 
                     <div className="flex justify-between items-center text-sm">
-                      <span className="text-gray-600">
-                        ${priceRange[0].toFixed(0)}
+                      <span className="text-gray-600 flex items-center gap-1">
+                        <FaBangladeshiTakaSign className="size-3" />
+                        {priceRange[0].toFixed(0)}
                       </span>
-                      <span className="text-gray-600">
-                        ${priceRange[1].toFixed(0)}
+                      <span className="text-gray-600 flex items-center gap-1">
+                        <FaBangladeshiTakaSign className="size-3" />
+                        {priceRange[1].toFixed(0)}
                       </span>
                     </div>
                   </div>
