@@ -1,18 +1,14 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
-import { useCart } from "@/lib/cart-context";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
-import {
-  mockProducts,
-  CATEGORIES,
-  filterProductsByPrice,
-  sortProducts,
-} from "@/lib/mockData";
-import { ChevronDown } from "lucide-react";
+import { useCart } from "@/lib/cart-context";
+import { CATEGORIES, mockProducts } from "@/lib/mockData";
+import { useGetAllCategorysQuery } from "@/redux/api/categoryApi";
 import { useGetAllProductQuery } from "@/redux/api/productsApi";
+import { ChevronDown } from "lucide-react";
+import { useEffect, useState } from "react";
 
 type SortOption =
   | "priceLow"
@@ -25,6 +21,7 @@ type SortOption =
 export default function ProductsPage() {
   const { addToCart, cartCount } = useCart();
   const [selectedCategory, setSelectedCategory] = useState("All");
+  console.log(selectedCategory);
   const [selectedSort, setSelectedSort] = useState<SortOption>("");
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 0]);
   const [defaultPriceRange, setDefaultPriceRange] = useState<[number, number]>([
@@ -49,7 +46,13 @@ export default function ProductsPage() {
   if (debouncedPriceRange[0] > 0) queryParams.minPrice = debouncedPriceRange[0];
   if (debouncedPriceRange[1] > 0) queryParams.maxPrice = debouncedPriceRange[1];
   if (selectedSort) queryParams.sortBy = selectedSort;
+  if (selectedCategory && selectedCategory !== "All")
+    queryParams.category = selectedCategory;
 
+  // get all categorys from api
+  const { data: categoryData } = useGetAllCategorysQuery("");
+  console.log(categoryData?.data?.data, "categoryData");
+  // get all products from api
   const { data } = useGetAllProductQuery(queryParams);
   const products = data?.data?.data ?? [];
 
@@ -106,7 +109,7 @@ export default function ProductsPage() {
                 <div className="mb-8">
                   <h3 className="font-semibold text-gray-900 mb-4">Category</h3>
                   <div className="space-y-2">
-                    {["All", ...CATEGORIES].map((category) => (
+                    {categoryData?.data?.data?.map((category: any) => (
                       <label
                         key={category}
                         className="flex items-center cursor-pointer"
@@ -114,12 +117,15 @@ export default function ProductsPage() {
                         <input
                           type="radio"
                           name="category"
-                          value={category}
-                          checked={selectedCategory === category}
-                          onChange={(e) => setSelectedCategory(e.target.value)}
+                          id={category.id}
+                          value={category.categoryName}
+                          checked={selectedCategory === category.id}
+                          onChange={(e) => setSelectedCategory(e.target.id)}
                           className="w-4 h-4 text-[#dd9933] cursor-pointer "
                         />
-                        <span className="ml-3 text-gray-700">{category}</span>
+                        <span className="ml-3 text-gray-700">
+                          {category.categoryName}
+                        </span>
                       </label>
                     ))}
                   </div>
@@ -175,6 +181,8 @@ export default function ProductsPage() {
                   onClick={() => {
                     setPriceRange(defaultPriceRange);
                     setDebouncedPriceRange(defaultPriceRange);
+                    setSelectedCategory("All");
+                    setSelectedSort("");
                   }}
                   className="w-full bg-gray-200 hover:bg-gray-300 text-gray-900 py-2 rounded-lg font-medium transition-colors"
                 >

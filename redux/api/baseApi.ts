@@ -25,5 +25,5 @@ export const baseApi = createApi({
     },
   }),
   endpoints: () => ({}),
-  tagTypes: ["auth", "products"],
+  tagTypes: ["auth", "products", "categories"],
 });
