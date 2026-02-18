@@ -20,7 +20,7 @@ type SortOption =
   | "";
 
 export default function ProductsPage() {
-  const { addToCart, cartCount } = useCart();
+  const { cartCount } = useCart();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedSort, setSelectedSort] = useState<SortOption>("");
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 0]);
@@ -69,20 +69,6 @@ export default function ProductsPage() {
     }
   }, [minPrice, maxPrice]);
 
-  const handleAddToCart = (productId: number) => {
-    const product = mockProducts.find((p) => p.id === productId);
-    if (product) {
-      addToCart({
-        id: product.id,
-        name: product.name,
-        price: product.price,
-        quantity: 1,
-        images: product.images,
-        discount: product.discount,
-      });
-    }
-  };
-
   return (
     <>
       <Navbar cartCount={cartCount} />
@@ -108,25 +94,27 @@ export default function ProductsPage() {
                 <div className="mb-8">
                   <h3 className="font-semibold text-gray-900 mb-4">Category</h3>
                   <div className="space-y-2">
-                    {categoryData?.data?.data?.map((category: any) => (
-                      <label
-                        key={category}
-                        className="flex items-center cursor-pointer"
-                      >
-                        <input
-                          type="radio"
-                          name="category"
-                          id={category.id}
-                          value={category.categoryName}
-                          checked={selectedCategory === category.id}
-                          onChange={(e) => setSelectedCategory(e.target.id)}
-                          className="w-4 h-4 text-[#dd9933] cursor-pointer "
-                        />
-                        <span className="ml-3 text-gray-700">
-                          {category.categoryName}
-                        </span>
-                      </label>
-                    ))}
+                    {categoryData?.data?.data?.map(
+                      (category: any, index: number) => (
+                        <label
+                          key={index}
+                          className="flex items-center cursor-pointer"
+                        >
+                          <input
+                            type="radio"
+                            name="category"
+                            id={category.id}
+                            value={category.categoryName}
+                            checked={selectedCategory === category.id}
+                            onChange={(e) => setSelectedCategory(e.target.id)}
+                            className="w-4 h-4 text-[#dd9933] cursor-pointer "
+                          />
+                          <span className="ml-3 text-gray-700">
+                            {category.categoryName}
+                          </span>
+                        </label>
+                      ),
+                    )}
                   </div>
                 </div>
 
@@ -247,7 +235,7 @@ export default function ProductsPage() {
                     <ProductCard
                       key={product.id}
                       product={product}
-                      onAddToCart={() => handleAddToCart(product.id)}
+                      // onAddToCart={() => handleAddToCart(product)}
                     />
                   ))}
                 </div>

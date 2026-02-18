@@ -8,12 +8,15 @@ import Link from "next/link";
 import { Trash2, ShoppingBag, ArrowRight } from "lucide-react";
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import { FaBangladeshiTakaSign } from "react-icons/fa6";
 
 export default function CartPage() {
   const { cart, removeFromCart, updateQuantity, getTotalPrice, cartCount } =
     useCart();
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
+
+  console.log(cart, "cart");
 
   useEffect(() => {
     setMounted(true);
@@ -22,9 +25,8 @@ export default function CartPage() {
   if (!mounted) return null;
 
   const subtotal = getTotalPrice();
-  const deliveryFee = subtotal > 50 ? 0 : 5;
-  const tax = Math.round(subtotal * 0.1 * 100) / 100;
-  const total = subtotal + deliveryFee + tax;
+  const deliveryFee = subtotal > 2000 ? 0 : 50;
+  const total = subtotal + deliveryFee;
 
   if (cart.length === 0) {
     return (
@@ -69,7 +71,7 @@ export default function CartPage() {
           <div className="grid lg:grid-cols-3 gap-8">
             {/* Cart Items */}
             <div className="lg:col-span-2 space-y-4 animate-slide-in-left">
-              {cart.map((item) => (
+              {cart?.map((item) => (
                 <div
                   key={item.id}
                   className="bg-white rounded-lg shadow p-6 flex flex-col md:flex-row gap-4 hover:shadow-lg transition-shadow"
@@ -86,17 +88,21 @@ export default function CartPage() {
                     <h3 className="font-bold text-gray-900 text-sm md:text-lg mb-1">
                       {item.name}
                     </h3>
-                    {item.discount && (
-                      <p className="text-red-600 text-sm font-semibold mb-2">
-                        Save {item.discount}%
+                    {item.discountPercentage && (
+                      <p className="text-red-600 text-sm font-semibold mb-2 flex items-center gap-1">
+                        Save{" "}
+                        <span className="flex items-center">
+                          <FaBangladeshiTakaSign className="size-3" />
+                          {item.discountPercentage}%
+                        </span>
                       </p>
                     )}
-                    <p className="text-gray-600 text-sm mb-3">
-                      $
-                      {item.discount
-                        ? (item.price * (1 - item.discount / 100)).toFixed(2)
-                        : item.price.toFixed(2)}{" "}
-                      per item
+                    <p className="text-gray-600 text-sm mb-3 flex items-center gap-1">
+                      <FaBangladeshiTakaSign className="size-3" />
+                      {(item?.price - (item?.discountedPrice ?? 0)).toFixed(
+                        2,
+                      )}{" "}
+                      each item
                     </p>
 
                     <div className="flex items-center gap-2">
@@ -126,13 +132,11 @@ export default function CartPage() {
                   </div>
 
                   <div className="flex flex-row md:flex-col items-center justify-between text-right">
-                    <p className="text-base md:text-2xl font-bold text-gray-900 mb-0 md:mb-4">
-                      $
-                      {(
-                        (item.discount
-                          ? item.price * (1 - item.discount / 100)
-                          : item.price) * item.quantity
-                      ).toFixed(2)}
+                    <p className="text-base md:text-2xl font-bold text-gray-900 mb-0 md:mb-4 flex items-center gap-1">
+                      <FaBangladeshiTakaSign className="size-5" />{" "}
+                      {((item?.discountedPrice ?? 0) * item?.quantity).toFixed(
+                        2,
+                      )}
                     </p>
                     <button
                       onClick={() => removeFromCart(item.id)}
@@ -148,26 +152,35 @@ export default function CartPage() {
             {/* Order Summary */}
             <div className="lg:col-span-1 animate-slide-in-right">
               <div className="bg-white rounded-lg shadow p-6 sticky top-24">
-                <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-6">
-                  Order Summary
-                </h2>
+                <div className="mb-6">
+                  <h2 className="text-xl md:text-2xl font-bold text-gray-900">
+                    Order Summary
+                  </h2>
+                  <p className="px-3 py-1 bg-[#ffeeee] text-[#ff4d4f] mt-3 flex items-center">
+                    Delivery fee free for orders above{" "}
+                    <span className="flex items-center gap-1">
+                      <FaBangladeshiTakaSign className="size-3" />
+                      2000
+                    </span>
+                  </p>
+                </div>
 
                 <div className="space-y-3 mb-6 pb-6 border-b border-gray-200">
                   <div className="flex justify-between text-gray-600">
                     <span>Subtotal:</span>
-                    <span>${subtotal.toFixed(2)}</span>
-                  </div>
-                  <div className="flex justify-between text-gray-600">
-                    <span>Delivery:</span>
-                    <span>
-                      {deliveryFee === 0
-                        ? "FREE"
-                        : `$${deliveryFee.toFixed(2)}`}
+                    <span className="flex items-center gap-1">
+                      {" "}
+                      <FaBangladeshiTakaSign className="size-3" />
+                      {subtotal.toFixed(2)}
                     </span>
                   </div>
+
                   <div className="flex justify-between text-gray-600">
-                    <span>Tax (10%):</span>
-                    <span>${tax.toFixed(2)}</span>
+                    <span>Delivery:</span>
+                    <span className="flex items-center gap-1">
+                      <FaBangladeshiTakaSign className="size-3" />
+                      {deliveryFee === 0 ? "FREE" : `${deliveryFee}`}
+                    </span>
                   </div>
                 </div>
 

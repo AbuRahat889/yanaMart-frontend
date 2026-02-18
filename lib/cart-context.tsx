@@ -14,7 +14,8 @@ export interface CartItem {
   price: number;
   quantity: number;
   images: any;
-  discount?: number;
+  discountPercentage?: number;
+  discountedPrice?: number;
 }
 
 interface CartContextType {
@@ -96,8 +97,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const getTotalPrice = () => {
     return cart.reduce((total, item) => {
-      const itemPrice = item.discount
-        ? item.price * (1 - item.discount / 100)
+      const itemPrice = item.discountPercentage
+        ? item.discountedPrice ||
+          item.price * (1 - item.discountPercentage / 100)
         : item.price;
       return total + itemPrice * item.quantity;
     }, 0);

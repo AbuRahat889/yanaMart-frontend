@@ -1,6 +1,7 @@
 "use client";
 
 import defaultImage from "@/assets/image9.png";
+import { useCart } from "@/lib/cart-context";
 import Image from "next/image";
 import Link from "next/link";
 import { BiCartAdd } from "react-icons/bi";
@@ -20,16 +21,30 @@ interface ProductCardProps {
     };
     productImages?: string[];
   };
-  onAddToCart?: () => void;
 }
 
-export default function ProductCard({
-  product,
-  onAddToCart,
-}: ProductCardProps) {
+export default function ProductCard({ product }: ProductCardProps) {
+  const { addToCart } = useCart();
+
   const discountedPrice =
     product?.productPrice -
     product?.productPrice * (product?.discountPrice / 100);
+
+  const handleAddToCart = (product: any) => {
+    // const product = mockProducts.find((p) => p.id === productId);
+    console.log(product);
+    if (product) {
+      addToCart({
+        id: product.id,
+        name: product.productName,
+        price: product.productPrice,
+        quantity: 1,
+        images: product?.productImages[0],
+        discountPercentage: product.discountPrice,
+        discountedPrice: discountedPrice,
+      });
+    }
+  };
 
   return (
     <Link href={`/products/${product?.id}`}>
@@ -125,7 +140,7 @@ export default function ProductCard({
             <div
               onClick={(e) => {
                 e.preventDefault();
-                onAddToCart?.();
+                handleAddToCart(product);
               }}
               className="border-2 border-[#dd9933] rounded-full p-1 md:p-2 cursor-pointer"
             >
