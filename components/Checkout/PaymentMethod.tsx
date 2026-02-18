@@ -1,6 +1,8 @@
 import { useCart } from "@/lib/cart-context";
+import { useCreateOrderMutation } from "@/redux/api/productsApi";
 import { ArrowRight } from "lucide-react";
 import { useFormContext } from "react-hook-form";
+import { toast } from "sonner";
 
 type CheckoutFormValues = {
   paymentMethod: "CASH_ON_DELIVERY" | "BKASH";
@@ -17,7 +19,7 @@ export default function PaymentMethod({
 }: {
   onPlaceOrder: () => void;
 }) {
-  const { cart } = useCart();
+  const { cart, removeFromCart } = useCart();
   const {
     register,
     setValue,
@@ -28,16 +30,15 @@ export default function PaymentMethod({
 
   const paymentMethod = watch("paymentMethod");
 
-  const submitHandler = (data: CheckoutFormValues) => {
-    console.log("Final Order:", data);
-
+  const [orderFN, { isLoading }] = useCreateOrderMutation();
+  const submitHandler = async (data: CheckoutFormValues) => {
     const orderData = {
       userName: data?.fullName,
       userPhoneNumber: data?.phone,
       district: data?.district,
       address: data?.address,
 
-      deliveryCharge: 60,
+      deliveryCharge: 50,
       paymentMethod: data?.paymentMethod,
 
       orderItems: cart?.map((item) => ({
@@ -47,8 +48,14 @@ export default function PaymentMethod({
       })),
     };
 
-    console.log(orderData, "orderData");
-    onPlaceOrder();
+    const res = await orderFN(orderData).unwrap();
+    if (res?.success) {
+      toast.success("Order placed successfully");
+      onPlaceOrder();
+      cart.forEach((item) => {
+        removeFromCart(item.id);
+      });
+    }
   };
 
   return (
@@ -153,7 +160,13 @@ export default function PaymentMethod({
             type="submit"
             className="w-full bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 md:py-3 rounded-lg font-bold flex items-center justify-center gap-2"
           >
-            Complete Order <ArrowRight size={20} />
+            {isLoading ? (
+              "Placing Order..."
+            ) : (
+              <div className="flex items-center gap-2">
+                Complete Order <ArrowRight size={20} />
+              </div>
+            )}
           </button>
         </form>
       </div>

@@ -29,6 +29,16 @@ const ProductApi = baseApi.injectEndpoints({
       }),
       providesTags: ["products"],
     }),
+
+    //create order
+    createOrder: build.mutation({
+      query: (data) => ({
+        url: `/orders`,
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["products"],
+    }),
   }),
 });
 
@@ -36,5 +46,6 @@ export const {
   useGetAllProductQuery,
   useGetSingleProductQuery,
   useGetRelatedProductQuery,
+  useCreateOrderMutation,
 } = ProductApi;
 export default ProductApi;

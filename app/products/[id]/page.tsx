@@ -14,6 +14,7 @@ import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import { FaBangladeshiTakaSign } from "react-icons/fa6";
+import { toast } from "sonner";
 
 export default function ProductDetailsPage() {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -21,7 +22,7 @@ export default function ProductDetailsPage() {
   const [addedToCart, setAddedToCart] = useState(false);
   const params = useParams();
   const router = useRouter();
-  const { addToCart, cartCount } = useCart();
+  const { cart, addToCart, cartCount } = useCart();
   const productId = params.id;
 
   const { data } = useGetSingleProductQuery(productId, { skip: !productId });
@@ -45,28 +46,40 @@ export default function ProductDetailsPage() {
   }
 
   const handleAddToCart = () => {
+    if (cart.some((item) => item.id === product.id)) {
+      toast.error("Product is already in the cart");
+      router.push("/cart");
+      return;
+    }
     addToCart({
-      id: product?.id,
-      name: product?.name,
-      price: product?.price,
-      quantity: quantity,
-      images: product?.images,
-      discount: product?.discount,
+      id: product.id,
+      name: product.productName,
+      price: product.productPrice,
+      quantity: 1,
+      images: product?.productImages[0],
+      discountPercentage: product.discountPrice,
+      discountedPrice: discountedPrice,
     });
     setAddedToCart(true);
     setTimeout(() => setAddedToCart(false), 2000);
   };
 
   const handleBuyNow = () => {
+    if (cart.some((item) => item.id === product.id)) {
+      toast.error("Product is already in the cart");
+      router.push("/cart");
+      return;
+    }
     addToCart({
-      id: product?.id,
-      name: product?.name,
-      price: product?.price,
-      quantity: quantity,
-      images: product?.images,
-      discount: product?.discount,
+      id: product.id,
+      name: product.productName,
+      price: product.productPrice,
+      quantity: 1,
+      images: product?.productImages[0],
+      discountPercentage: product.discountPrice,
+      discountedPrice: discountedPrice,
     });
-    router.push("/checkout");
+    router.push("/cart");
   };
 
   const handleQuantityChange = (action: "increase" | "decrease") => {

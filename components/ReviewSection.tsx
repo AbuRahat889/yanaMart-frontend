@@ -131,7 +131,7 @@ export default function ReviewSection({
                 <div className="flex-1 bg-gray-200 rounded-full h-2 overflow-hidden">
                   <div
                     className="bg-yellow-400 h-full"
-                    style={{ width: `${percentage}%` }}
+                    style={{ width: `${percentage > 0 ? percentage : 0}%` }}
                   />
                 </div>
                 <span className="text-gray-600 text-sm w-12 text-right">
