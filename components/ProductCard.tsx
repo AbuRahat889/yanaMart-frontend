@@ -31,8 +31,6 @@ export default function ProductCard({ product }: ProductCardProps) {
     product?.productPrice * (product?.discountPrice / 100);
 
   const handleAddToCart = (product: any) => {
-    // const product = mockProducts.find((p) => p.id === productId);
-    console.log(product);
     if (product) {
       addToCart({
         id: product.id,

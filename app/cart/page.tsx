@@ -16,8 +16,6 @@ export default function CartPage() {
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
 
-  console.log(cart, "cart");
-
   useEffect(() => {
     setMounted(true);
   }, []);
