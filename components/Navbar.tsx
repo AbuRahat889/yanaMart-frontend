@@ -194,7 +194,7 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
                 href={item.href}
                 className={`relative font-medium transition-colors ${
                   isActiveMenu(item.href)
-                    ? "text-[#dd9933] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:bg-[#dd9933]"
+                    ? "text-[#dd9933] after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:bg-[#dd9933]"
                     : "text-gray-700 hover:text-[#dd9933]"
                 }`}
               >
